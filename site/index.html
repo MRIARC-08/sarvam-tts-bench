@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the voice keep the words? Sarvam Hindi TTS, measured</title>
+<meta name="description" content="150 Hindi lines through three Sarvam text-to-speech models, transcribed back and scored word by word. Four failures that are real, and the numbers behind them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Tiro+Devanagari+Hindi:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <p class="kicker">Sarvam Hindi text to speech</p>
+
+  <h1>Does the voice keep the words?</h1>
+
+  <p class="lede">150 Hindi lines went into three Sarvam text-to-speech models. Every clip was
+  transcribed back and scored word by word against the line that went in. The words mostly
+  survive. This is where they stop.</p>
+
+  <section id="failures">
+    <h2>Four failures</h2>
+    <p class="lead">Of the <span data-fill="lines">150</span> lines, <span data-fill="diffLines">40</span>
+    came back different once spelling and formatting were set aside. Almost all of that is the
+    transcriber's habits. These four are not.</p>
+    <div id="fails"></div>
+  </section>
+
+  <section id="scores">
+    <h2>The scores</h2>
+    <p class="lead">Word error rate over the same lines, with a 95% interval from 2,000 resamples
+    of those lines.</p>
+    <table class="scores">
+      <thead>
+        <tr><th>Model</th><th class="num">WER</th><th class="num">Interval</th></tr>
+      </thead>
+      <tbody id="scoreRows"></tbody>
+    </table>
+    <p>The intervals overlap. On <span data-fill="lines">150</span> lines these three are not
+    reliably different from each other on word accuracy, so read the table as a floor, not a
+    ranking.</p>
+    <p>Score the same clips literally, counting any difference at all, and they land at
+    <span data-fill="strict">12.8%, 12.0% and 12.2%</span>. Almost all of that gap is the
+    transcriber: <span class="hi" lang="hi">account</span> comes back as <span class="hi" lang="hi">अकाउंट</span>,
+    <span class="hi" lang="hi">2350</span> for <span class="hi" lang="hi">दो हज़ार तीन सौ पचास</span>,
+    <span class="hi" lang="hi">KYC</span> as <span class="hi" lang="hi">के वाई सी</span>.</p>
+  </section>
+
+  <section id="tags">
+    <h2>Tags</h2>
+    <p class="lead"><span data-fill="tagCount">32</span> renders carried an emotion or a sound tag,
+    each compared with the same line without one. The tags are never spoken, and the word error
+    rate is the same with and without them: <span data-fill="tagWer">3.6%</span> either way. The
+    delivery does move.</p>
+    <table class="tags">
+      <thead>
+        <tr><th>Tag</th><th class="num">Length</th><th class="num">Pitch</th><th class="num">Spread</th></tr>
+      </thead>
+      <tbody id="tagRows"></tbody>
+    </table>
+    <p>Length is the change in clip duration, pitch the change in median fundamental, spread the
+    change in the interquartile range of pitch. It is a measurement of the audio, not a listening
+    test: it shows the delivery changed, not that it changed well.</p>
+  </section>
+
+  <section id="fix">
+    <h2>What we would fix first</h2>
+    <ol class="fix">
+      <li><b>Clock times and numbers.</b> A wrong time is the one error a listener acts on, and
+      two of the four failures sit here.</li>
+      <li><b>Single content words.</b> <span class="hi" lang="hi">ब्याज</span> heard as
+      <span class="hi" lang="hi">बायस</span> is a small edit with a large effect, and a rate that averages
+      over <span data-fill="words">1,517</span> words does not see it.</li>
+      <li><b>Words dropped at the start of a sentence.</b> <span class="hi" lang="hi">App का</span> went
+      missing and the line still parsed, so only a transcript check catches it.</li>
+      <li><b>The measurement.</b> A Hindi-normalised scorer belongs with the model. Plain word
+      error reports 12% here and is wrong about most of it.</li>
+    </ol>
+  </section>
+
+  <section id="close">
+    <p class="cost">Rs <span data-fill="cost">65.21</span> for the whole run, checked against the
+    provider's billing page. Every clip, transcript and request is in the
+    <a href="https://github.com/MRiARC/sarvam-tts-bench">repository</a>, and the long version is
+    <a href="https://github.com/MRiARC/sarvam-tts-bench/blob/main/REPORT.md">REPORT.md</a>.</p>
+  </section>
+
+  <footer>
+    <p>A beta test for the Sarvam year-end hackathon, Beta Testers track. December 2026.</p>
+  </footer>
+
+</main>
+<script src="boot.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
