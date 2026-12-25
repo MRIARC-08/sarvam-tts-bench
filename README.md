@@ -78,7 +78,7 @@ The whole project - the benchmark, the repeat run, the first tag experiment, the
 ## Reproduce it
 
 ```bash
-git clone https://github.com/MRiARC/sarvam-tts-bench && cd sarvam-tts-bench
+git clone https://github.com/MRIARC-08/sarvam-tts-bench && cd sarvam-tts-bench
 pip install -r requirements.txt && cp .env.example .env   # add your API key
 python run_tts.py && python run_stt.py && python score.py # resumable, safe to restart
 ```
