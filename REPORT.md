@@ -14,6 +14,10 @@ This report also answers a question the models' own documentation raises but doe
 
 - Spend: **Rs 65.21, verified on the provider's billing page** (balance fell from 1,100.00 to 1,034.79 over the run). The ledger in `results/ledger.jsonl` computes Rs 72.69, which is 7.48 higher; Rs 0.31 of that is the four rate-limited (HTTP 429) attempts, which the ledger prices but the provider does not bill, and the rest I could not reconcile exactly, most likely the speech-to-text seconds I derive from each clip's length being longer than the audio the provider actually bills. The dashboard figure is the source of truth; the ledger is the per-request estimate.
 
+![Indus billing page at the end of the run, showing 1,034.79 credits left](docs/proof-billing.png)
+
+The screenshot above is the provider's own billing page, taken at the end of the run: `docs/proof-billing.png`.
+
 
 ## How the score is computed, and why three numbers
 
@@ -137,4 +141,5 @@ python build_report.py           # rebuild this file
 ```
 
 Every request is logged in `results/ledger.jsonl` with the model, characters or audio seconds, HTTP status and what it cost. `results/tts_manifest.jsonl` holds the per-line records including the API's own warnings; `results/stt.jsonl` holds every transcript.
+
 

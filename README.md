@@ -1,91 +1,110 @@
-# Sarvam Hindi TTS benchmark: does the voice keep the words?
+# Sarvam Hindi TTS: does the voice keep the words?
 
-Text goes into a Sarvam Bulbul text-to-speech model, the audio comes back out, speech-to-text
-transcribes it, and the transcript is compared with the text that went in. Whatever the voice
-mangled shows up as a specific word, on a specific line, in a specific category.
+A round-trip benchmark for Sarvam's Hindi text-to-speech models. Text goes in, the audio comes back out, speech to text transcribes it, and the transcript is compared with the text that went in. Whatever the voice mangled shows up as a specific word on a specific line.
 
-The question this repo was built to answer: **when you ask the expressive model to perform with
-an emotion or sound tag, does it still say the right words?**
+Written as a beta-test report for the Sarvam year-end hackathon, Beta Testers track.
 
-## Headline
+## What was tested
 
-150 Hindi lines, three models, same voice and settings, one round trip per line.
+- **150 Hindi lines in eight categories**, each written to be easy for a voice to get wrong: numbers and currency, dates and times, English words inside Hindi, names and places, compounds, casual Hinglish, long sentences, hesitations.
+- **Three models on identical text, one voice, identical settings**: bulbul v3, bulbul v4 Flash, and Sarvam's latest TTS model.
+- **Every clip round-tripped** through speech to text (`saaras:v4`, hi-IN, transcribe mode) and scored word by word against the line that was sent.
+- **450 corpus clips**, plus tag and probe renders: 488 text-to-speech requests and 482 speech-to-text requests, all logged in `results/`.
 
-| Model | WER (headline) | 95% CI | WER literal | phonetic CER |
-| --- | --- | --- | --- | --- |
-| bulbul v3 | 4.28% | 3.01-5.80% | 10.48% | 3.30% |
-| bulbul v4 Flash | 3.76% | 2.65-4.99% | 9.69% | 3.29% |
-| Sarvam's latest TTS model (limited access) | 3.89% | 2.76-5.19% | 9.89% | 3.31% |
+## Results
 
-The intervals overlap: on 150 lines these three are not reliably different from each other. The
-interesting numbers are the per-category ones and the tag experiment, both in [REPORT.md](REPORT.md).
+Word error rate, 150 lines per model:
 
-**Tags cost nothing in word accuracy.** 32 tagged renders, zero API warnings, and a word error
-rate identical to the untagged render of the same line. The tags do move the delivery: `shout`
-raises median pitch by about 96 Hz, `sad` lowers it, `[COUGH]` adds about a second of audio.
+| Model | WER | 95% CI |
+| --- | --- | --- |
+| bulbul v3 | 4.28% | 3.01-5.80% |
+| bulbul v4 Flash | 3.76% | 2.65-4.99% |
+| Sarvam's latest TTS model | 3.89% | 2.76-5.19% |
 
-## Why three error rates
+**The confidence intervals overlap.** On 150 lines these three are not reliably different from each other on word accuracy. This table is not a ranking.
 
-A plain word error rate on Hindi TTS is mostly noise. Speech-to-text writes `दो हज़ार तीन सौ
-पचास` as `2350`, writes `account` as `अकाउंट`, and splits compounds differently. So each line is
-scored three ways:
+## Three findings
 
-| Metric | Counts as an error |
-| --- | --- |
-| `wer_strict` | any difference after punctuation and tag removal |
-| `wer_literal` | same, with numbers normalised to digits on both sides |
-| `wer` (headline) | a word also matches when its consonant skeleton matches, so `account` = `अकाउंट`; numbers must match exactly |
-| `phonetic_cer` | character error rate over the whole line's consonant skeleton |
+### 1. A plain word error rate on Hindi is mostly transcription noise
 
-The gap between `wer_strict` (12.2%) and `wer` (3.9%) is almost entirely transliteration and
-number formatting, not mispronunciation. See the failure section of REPORT.md for the four
-failures that are real.
+Scored literally, the same clips come out at about 12%. Scored so that a word also counts as correct when its consonants match, they come out at 3.9%. Almost all of that gap is the transcriber's choices, not the voice's mistakes: it writes `account` as `अकाउंट`, `2350` for `दो हज़ार तीन सौ पचास`, `KYC` as `के वाई सी`, and splits compounds differently.
 
-## Layout
+The floor of this measurement is about 2-3%. A leaderboard built on plain word error is measuring the transcriber.
 
-```
-corpus.json                150 lines, each with an id, category and language code
-sarvam_client.py           HTTP client: retries (max 2), budget caps, per-request ledger
-run_tts.py                 render every line on every model  -> audio/<model>/<line>.wav
-run_stt.py                 round-trip every clip             -> results/stt.jsonl
-textnorm.py                normalisation and the three metrics
-score.py                   per-line and per-category scores   -> results/scores.{json,csv}
-tags.py                    the 12 tags x 2-3 lines experiment -> audio/tags/
-tag_score.py               tagged vs untagged WER            -> results/tags_scores.json
-acoustics.py               duration, pitch and loudness proxy -> results/acoustics.json
-build_report.py            rebuilds REPORT.md from the results
-probe_audio.py             render one sentence on two models, for a listening check
-results/                   every raw record: manifest, transcripts, ledger, scores
-audio/                     every clip, named <model>/<line id>.wav and tags/<tag>__<line id>.wav
-```
+### 2. Tags are not spoken. They cost no word accuracy, and they do change the delivery
 
-## Run it
+32 tagged renders covering all twelve tags, each compared with the same line rendered untagged on the same voice:
 
-```bash
-pip install -r requirements.txt
-cp .env.example .env        # add your API key and the model id for the limited-access model
-python run_tts.py           # resumable: existing clips are skipped
-python run_stt.py
-python score.py
-python tags.py && python tag_score.py && python acoustics.py
-python build_report.py
-```
+- Word error rate with a tag is **identical to the rate without it, line for line** (3.6% either way).
+- The API returned **zero warnings** across all 32.
+- The tags are not read aloud. A spoken tag would have appeared in the transcript and pushed the rate up.
 
-`run_tts.py` and `run_stt.py` are resumable, so a long run can be stopped and restarted. Every
-request is written to `results/ledger.jsonl` with the model, characters or audio seconds, HTTP
-status, request id and the cost, and the client refuses to go past a hard request cap.
+The delivery does move, measured on the audio itself:
+
+| Tag | Length | Median pitch | Pitch spread |
+| --- | --- | --- | --- |
+| `shout` | +9% | +96 Hz | +16 Hz |
+| `sad` | +3% | -10 Hz | -11 Hz |
+| `whisper` | +18% | +34 Hz | +30 Hz |
+| `confused` | -7% | +37 Hz | +28 Hz |
+| `lust` | +25% | -27 Hz | -29 Hz |
+| `[SIGH]` | +29% | -2 Hz | +1 Hz |
+| `[COUGH]` | +26% | -8 Hz | -41 Hz |
+
+`[COUGH]` and `[CRY]` add about a second of audio where the sound was placed. This is a measurement of the signal, not a listening test: it shows the delivery changed, not that it changed well.
+
+### 3. Four failures are real, and all four are on Sarvam's latest TTS model
+
+Of 150 lines, 40 came back with a difference that survived normalisation. Almost all of those are format, not speech. These four are not:
+
+- **A 24-hour time lost its meaning.** Asked for `फ़्लाइट 22:40 पर उड़ान भरेगी और 01:20 पर पहुँचेगी।`, heard `फ्लाइट 10:40 पर उड़ान भरेगी और 1:20 पर पहुँचेगी।` The line says the flight leaves at 22:40. A listener hears 10:40.
+- **One word, wrong meaning.** Asked for `ब्याज दर 0.5 प्रतिशत बढ़ा दी गई है।`, heard `बायस दर 0.5% बढ़ा दी गई है।` ब्याज (interest) came back as बायस, in a sentence about a bank rate.
+- **A clock reading lost its "o'clock".** Asked for `मीटिंग 3 नवंबर को सुबह 10:30 बजे शुरू होगी।`, heard `मीटिंग 3 नवंबर को सुबह 10:30 शुरू होगी।` The word बजे was dropped after 10:30.
+- **The front of a sentence vanished.** Asked for `App का latest version install कर लीजिए।`, heard `आपका लेटेस्ट वर्ज़न इंस्टॉल कर लीजिए।` The words App का were dropped entirely, and the sentence still reads cleanly, which is what makes this kind of loss easy to miss.
+
+No line came back with a wrong price, a wrong name, or a sentence that means something else. The words mostly survive, and the place they stop surviving is where a number carries meaning.
+
+## What we would fix first
+
+1. **Clock times and numbers.** A wrong time is the one error a listener acts on, and two of the four real failures sit here. 24-hour times are the specific case: `22:40` has to stay 22:40.
+2. **Single content words that change meaning.** `ब्याज` heard as `बायस` is a small edit with a large effect, and it is invisible to a metric that averages over 1,517 words.
+3. **Words dropped at the start of a sentence.** `App का` disappeared and the sentence still parsed. Nothing in the audio sounds broken, so only a transcript check catches it.
+4. **The measurement.** Ship a Hindi-normalised scorer with the model. Plain word error reports 12% here and is wrong about most of it, and the two figures lead to opposite conclusions about whether the voice is ready.
 
 ## Cost
 
-The whole run, including probes and the tag experiment, cost **Rs 65.21**, verified on the
-provider's billing page: the balance fell from 1,100.00 to 1,034.79. The ledger computes Rs 72.69
-instead, because it prices the four rate-limited attempts the provider did not bill and because
-the speech-to-text seconds derived from each clip's length run slightly above what was billed.
-The dashboard is the source of truth; the ledger is the per-request estimate.
+The whole run, including probes and the tag experiment, cost **Rs 65.21**, checked against the provider's billing page: the balance fell from 1,100.00 to 1,034.79. The screenshot is in [`docs/proof-billing.png`](docs/proof-billing.png). The ledger in `results/ledger.jsonl` computes Rs 72.69 instead; the difference is explained in [REPORT.md](REPORT.md).
 
-## The limited-access model
+## Reproduce it
 
-Sarvam's latest TTS model is in limited access and the provider asks that its name and preview
-documentation not be published. It is referred to here as "Sarvam's latest TTS model", and its
-id is read from the `SARVAM_LATEST_MODEL` environment variable so this repo never carries it.
-Set that variable to the id from your access email to reproduce its column.
+```bash
+git clone https://github.com/MRiARC/sarvam-tts-bench && cd sarvam-tts-bench
+pip install -r requirements.txt && cp .env.example .env   # add your API key
+python run_tts.py && python run_stt.py && python score.py # resumable, safe to restart
+```
+
+The tag experiment and the acoustic measurements are `python tags.py && python tag_score.py && python acoustics.py`. `python build_report.py` rebuilds [REPORT.md](REPORT.md) from the results.
+
+## Where the evidence is
+
+Everything below is in this repo, not summarised elsewhere.
+
+| Path | What it holds |
+| --- | --- |
+| `corpus.json` | the 150 lines, with category and language code |
+| `audio/<model>/<line>.wav` | every corpus clip, one per line per model |
+| `audio/tags/<tag>__<line>.wav` | the 32 tagged renders |
+| `results/tts_manifest.jsonl` | every render request, including the API's own warnings |
+| `results/stt.jsonl` | every transcript that came back |
+| `results/scores.csv`, `results/scores.json` | per-line scores under all four metrics |
+| `results/tags_scores.json` | tagged against untagged, per tag |
+| `results/acoustics.json` | length, median pitch, pitch spread and loudness per clip |
+| `results/ledger.jsonl` | every request with model, characters or seconds, HTTP status and cost |
+| `results/summary.json` | the headline table |
+| `docs/proof-billing.png` | the billing page behind the cost figure |
+| `textnorm.py`, `score.py` | the normalisation and the four metrics, so the scoring can be checked |
+| `REPORT.md` | the long version: every category, every tag, the limits |
+
+## Limits
+
+One voice per model, one language, one transcriber. A different voice may break differently. The score measures whether the words survived, not whether the audio sounds good, and the transcriber's own errors count against the voice. 150 lines is enough to rank categories, not to resolve a one-point difference between models. The third model is in limited access, so its name is withheld here at the provider's request; its id is read from the `SARVAM_LATEST_MODEL` environment variable.
