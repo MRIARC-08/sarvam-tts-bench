@@ -1,0 +1,114 @@
+{
+ "steps": [
+  {
+   "step": 0,
+   "name": "0. Raw",
+   "note": "whitespace split, exact match. No normalisation at all: a trailing danda or a digit against a number word both count as errors.",
+   "wer": {
+    "v3": 16.83,
+    "flash": 16.3,
+    "latest": 16.57
+   },
+   "delta": {
+    "v3": null,
+    "flash": null,
+    "latest": null
+   }
+  },
+  {
+   "step": 1,
+   "name": "1. Script and punctuation",
+   "note": "Tags and punctuation removed, Devanagari digits (०-९) read as ASCII, Unicode composed (NFC).",
+   "wer": {
+    "v3": 14.26,
+    "flash": 13.49,
+    "latest": 13.81
+   },
+   "delta": {
+    "v3": -2.57,
+    "flash": -2.81,
+    "latest": -2.76
+   }
+  },
+  {
+   "step": 2,
+   "name": "2. Stated equivalences",
+   "note": "% read as प्रतिशत, बजकर as बजे, प्रतिशतता as प्रतिशत.",
+   "wer": {
+    "v3": 13.86,
+    "flash": 13.09,
+    "latest": 13.41
+   },
+   "delta": {
+    "v3": -0.4,
+    "flash": -0.4,
+    "latest": -0.4
+   }
+  },
+  {
+   "step": 3,
+   "name": "3. Number separators",
+   "note": "12,45,678.50 tidied to 1245678.5, so grouping commas and trailing zeros are not errors.",
+   "wer": {
+    "v3": 13.2,
+    "flash": 12.42,
+    "latest": 12.61
+   },
+   "delta": {
+    "v3": -0.66,
+    "flash": -0.67,
+    "latest": -0.8
+   }
+  },
+  {
+   "step": 4,
+   "name": "4. Number words",
+   "note": "Runs of Hindi number words read as the number they name, so दो हज़ार तीन सौ पचास and 2350 are one token.",
+   "wer": {
+    "v3": 10.82,
+    "flash": 10.03,
+    "latest": 10.23
+   },
+   "delta": {
+    "v3": -2.38,
+    "flash": -2.39,
+    "latest": -2.38
+   }
+  },
+  {
+   "step": 5,
+   "name": "5. Split digits",
+   "note": "A number the transcriber split into single digits is joined back: 4 5 7 8 9 2 and 457892 are the same number.",
+   "wer": {
+    "v3": 10.48,
+    "flash": 9.69,
+    "latest": 9.89
+   },
+   "delta": {
+    "v3": -0.34,
+    "flash": -0.34,
+    "latest": -0.34
+   }
+  },
+  {
+   "step": 6,
+   "name": "6. Consonant skeleton",
+   "note": "A word also counts as correct when its consonant skeleton matches, so account and अकाउंट are one word. Numbers must still match exactly.",
+   "wer": {
+    "v3": 4.28,
+    "flash": 3.76,
+    "latest": 3.89
+   },
+   "delta": {
+    "v3": -6.2,
+    "flash": -5.93,
+    "latest": -6.0
+   }
+  }
+ ],
+ "models": [
+  "v3",
+  "flash",
+  "latest"
+ ]
+}
