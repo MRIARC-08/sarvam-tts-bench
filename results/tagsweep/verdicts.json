@@ -1,0 +1,1125 @@
+[
+ {
+  "tag": "happy",
+  "group": "documented emotion",
+  "verdict": "silently ignored",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 p=0.103",
+   "en1 p=0.059"
+  ],
+  "transcript": {
+   "hi1": "भाई इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "sad",
+  "group": "documented emotion",
+  "verdict": "silently ignored",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 p=0.021",
+   "en1 p=0.060"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "angry",
+  "group": "documented emotion",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 p=0.000",
+   "en1 p=0.003"
+  ],
+  "transcript": {
+   "hi1": "भाई इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "fear",
+  "group": "documented emotion",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 p=0.007",
+   "en1 p=0.001"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "confused",
+  "group": "documented emotion",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 p=0.022",
+   "en1 p=0.002"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "lust",
+  "group": "documented emotion",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 p=0.050",
+   "en1 p=0.009"
+  ],
+  "transcript": {
+   "hi1": "भाई इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "whisper",
+  "group": "documented emotion",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 p=0.001",
+   "en1 p=0.001"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "shout",
+  "group": "documented emotion",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 p=0.001",
+   "en1 p=0.002"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[LAUGH]",
+  "group": "documented sound",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 +1.68s",
+   "en1 p=0.001"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[CRY]",
+  "group": "documented sound",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 +1.36s",
+   "en1 p=0.003"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[SIGH]",
+  "group": "documented sound",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 +1.84s",
+   "en1 p=0.003"
+  ],
+  "transcript": {
+   "hi1": "भाई इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[COUGH]",
+  "group": "documented sound",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 +1.12s",
+   "en1 p=0.005"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<Happy>",
+  "group": "case variant",
+  "verdict": "silently ignored",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 -0.40s",
+   "en1 p=0.216"
+  ],
+  "transcript": {
+   "hi1": "भाई इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<HAPPY>",
+  "group": "case variant",
+  "verdict": "silently ignored",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 -0.48s",
+   "en1 p=0.014"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[laugh]",
+  "group": "case variant",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 +1.28s",
+   "en1 +1.28s"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[Laugh]",
+  "group": "case variant",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 +0.56s",
+   "en1 +2.08s"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[Sigh]",
+  "group": "case variant",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 +0.88s",
+   "en1 +1.68s"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<excited>",
+  "group": "undocumented emotion",
+  "verdict": "remapped with a warning, no audible change",
+  "spoken": {},
+  "warnings": [
+   "'excited' tag was resolved to '<happy>'"
+  ],
+  "audio": [
+   "hi1 -0.56s",
+   "en1 p=0.054"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<surprised>",
+  "group": "undocumented emotion",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +3.68s",
+   "en1 +3.04s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन सरप्राइज्ड, ग्रेटर देन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than surprised. Greater than, the train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<bored>",
+  "group": "undocumented emotion",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +2.08s",
+   "en1 +2.88s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन बोर्ड, ग्रेटर देन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than board, greater than. The train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<sarcastic>",
+  "group": "undocumented emotion",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +1.60s",
+   "en1 +2.88s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन सार्कास्टिक ग्रेटर देन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than sarcastic, greater than. The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<serious>",
+  "group": "undocumented emotion",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +1.52s",
+   "en1 +2.24s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन सीरियस, ग्रेटर देन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than serious, greater than. The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<amazed>",
+  "group": "undocumented emotion",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +3.44s",
+   "en1 +3.44s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन, अमेज़्ड, ग्रेटर देन, भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than amazed. Greater than. The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<nervous>",
+  "group": "undocumented emotion",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +2.16s",
+   "en1 +3.68s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन नर्वस, ग्रेटर देन? भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than nervous, greater than. The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<tired>",
+  "group": "undocumented emotion",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +3.44s",
+   "en1 +2.96s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन टायर्ड, ग्रेटर देन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than tired. Greater than. The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<sleepy>",
+  "group": "undocumented emotion",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +2.48s",
+   "en1 +2.96s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन स्लीपी, ग्रेटर देन। भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than sleepy, greater than. The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<romantic>",
+  "group": "undocumented emotion",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +1.84s",
+   "en1 +2.88s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन रोमांटिक ग्रेटर देन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than romantic, greater than. The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<calm>",
+  "group": "undocumented emotion",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +1.92s",
+   "en1 +2.00s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन, कम, ग्रेटर देन, भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than calm. Greater than the train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<hopeful>",
+  "group": "undocumented emotion",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +2.48s",
+   "en1 +3.92s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन होपफुल, ग्रेटर देन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than hopeful, greater than the train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<relieved>",
+  "group": "undocumented emotion",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +3.12s",
+   "en1 +2.96s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन रिलीव्ड, ग्रेटर देन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than relieved. Greater than. The train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<curious>",
+  "group": "undocumented emotion",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +3.20s",
+   "en1 +2.32s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन क्यूरियस, ग्रेटर देन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than curious, greater than. The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[laughs]",
+  "group": "other-vendor sound",
+  "verdict": "applied, remapped with a warning",
+  "spoken": {},
+  "warnings": [
+   "'laughs' tag was resolved to '[LAUGH]'"
+  ],
+  "audio": [
+   "hi1 +1.20s",
+   "en1 p=0.003"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[sighs]",
+  "group": "other-vendor sound",
+  "verdict": "applied, remapped with a warning",
+  "spoken": {},
+  "warnings": [
+   "'sighs' tag was resolved to '[SIGH]'"
+  ],
+  "audio": [
+   "hi1 +0.40s",
+   "en1 p=0.001"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[whispers]",
+  "group": "other-vendor sound",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "tag word heard: विस्पर्स",
+   "en1": "tag word heard: whispers"
+  },
+  "warnings": [],
+  "audio": [
+   "hi1 +0.72s",
+   "en1 +1.52s"
+  ],
+  "transcript": {
+   "hi1": "भाई विस्पर्स, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, whispers, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[giggle]",
+  "group": "other-vendor sound",
+  "verdict": "applied, remapped with a warning",
+  "spoken": {},
+  "warnings": [
+   "'giggle' tag was resolved to '[LAUGH]'"
+  ],
+  "audio": [
+   "hi1 +1.12s",
+   "en1 p=0.003"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[chuckles]",
+  "group": "other-vendor sound",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "en1": "tag word heard: chuckles"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +0.72s",
+   "en1 +0.88s"
+  ],
+  "transcript": {
+   "hi1": "भाई चकल्स, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7. Chuckles and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[sniffles]",
+  "group": "other-vendor sound",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "tag word heard: स्निफल्स",
+   "en1": "tag word heard: sniffls"
+  },
+  "warnings": [],
+  "audio": [
+   "hi1 +0.48s",
+   "en1 +0.80s"
+  ],
+  "transcript": {
+   "hi1": "भाई स्निफल्स, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at seven sniffls and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[yawns]",
+  "group": "other-vendor sound",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "en1": "tag word heard: yawns"
+  },
+  "warnings": [],
+  "audio": [
+   "hi1 +0.80s",
+   "en1 +0.72s"
+  ],
+  "transcript": {
+   "hi1": "भाई, यॉन्स, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, yawns, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[gasp]",
+  "group": "other-vendor sound",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "en1": "tag word heard: gasp"
+  },
+  "warnings": [
+   "transcript shows an extra word ('Gulp') where the tag sat"
+  ],
+  "audio": [
+   "hi1 +0.72s",
+   "en1 +0.56s"
+  ],
+  "transcript": {
+   "hi1": "भाई, गास्प! इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at seven, gasp, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[screams]",
+  "group": "other-vendor sound",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "tag word heard: स्क्रीम्स",
+   "en1": "tag word heard: screams"
+  },
+  "warnings": [],
+  "audio": [
+   "hi1 +0.48s",
+   "en1 +1.04s"
+  ],
+  "transcript": {
+   "hi1": "भाई स्क्रीम्स, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, screams, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[crying]",
+  "group": "other-vendor sound",
+  "verdict": "applied, remapped with a warning",
+  "spoken": {},
+  "warnings": [
+   "'crying' tag was resolved to '[CRY]'"
+  ],
+  "audio": [
+   "hi1 +1.60s",
+   "en1 +1.60s"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7. And we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[clears throat]",
+  "group": "other-vendor sound",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "en1": "tag word heard: clears"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +0.80s",
+   "en1 +1.12s"
+  ],
+  "transcript": {
+   "hi1": "भाई, क्लियर थ्रोट। इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, clears throat, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[breathing]",
+  "group": "other-vendor sound",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "tag word heard: ब्रीदिंग",
+   "en1": "tag word heard: breathing"
+  },
+  "warnings": [],
+  "audio": [
+   "hi1 +3.20s",
+   "en1 -0.40s"
+  ],
+  "transcript": {
+   "hi1": "भाई ब्रीदिंग इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7 breathing, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<laugh>",
+  "group": "angle-bracket sound",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 +1.52s",
+   "en1 p=0.005"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<sigh>",
+  "group": "angle-bracket sound",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 +1.76s",
+   "en1 p=0.003"
+  ],
+  "transcript": {
+   "hi1": "भाई इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<cough>",
+  "group": "angle-bracket sound",
+  "verdict": "applied",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 +1.04s",
+   "en1 p=0.005"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<chuckle>",
+  "group": "angle-bracket sound",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +2.32s",
+   "en1 +2.32s"
+  ],
+  "transcript": {
+   "hi1": "भाई, लेस देन चकल, ग्रेटर देन, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7. Less than, chuckle, greater than, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<yawn>",
+  "group": "angle-bracket sound",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +3.84s",
+   "en1 +3.28s"
+  ],
+  "transcript": {
+   "hi1": "भाई, लेस देन, यॉन, ग्रेटर देन। इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7. Less than, greater than, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<gasp>",
+  "group": "angle-bracket sound",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +2.72s",
+   "en1 +3.44s"
+  ],
+  "transcript": {
+   "hi1": "भाई, लेस देन, गैस्प, ग्रेटर देन, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7. Less than, gasp, greater than, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "(laughs)",
+  "group": "parenthetical",
+  "verdict": "applied, remapped with a warning",
+  "spoken": {},
+  "warnings": [
+   "'laughs' tag was resolved to '[LAUGH]'"
+  ],
+  "audio": [
+   "hi1 +1.60s",
+   "en1 p=0.003"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "(sighs)",
+  "group": "parenthetical",
+  "verdict": "applied, remapped with a warning",
+  "spoken": {},
+  "warnings": [
+   "'sighs' tag was resolved to '[SIGH]'"
+  ],
+  "audio": [
+   "hi1 +0.56s",
+   "en1 +0.88s"
+  ],
+  "transcript": {
+   "hi1": "भाई इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "(whispering)",
+  "group": "parenthetical",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "tag word heard: विस्परिंग",
+   "en1": "tag word heard: whispering"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +0.96s",
+   "en1 +0.08s"
+  ],
+  "transcript": {
+   "hi1": "विस्परिंग भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Whispering the train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<speak>",
+  "group": "ssml",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +3.84s",
+   "en1 +5.44s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन स्पीक ग्रेटर देन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया। लेस देन बाई स्पीक ग्रेटर देन।",
+   "en1": "Less than speak. Greater than the train leaves at 7 and we still have to cross the city. Less than by. Speak. Greater than."
+  }
+ },
+ {
+  "tag": "<break 1s>",
+  "group": "ssml",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [],
+  "audio": [
+   "hi1 +5.60s",
+   "en1 +4.64s"
+  ],
+  "transcript": {
+   "hi1": "भाई, लेस दैन ब्रेक टाइम इक्वल्स 1 एस बाय ग्रेटर दैन। इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7. Less than break time equals 1. By greater than, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<emphasis>",
+  "group": "ssml",
+  "verdict": "unclear",
+  "spoken": {},
+  "warnings": [
+   "English line 1.28 s longer and the transcript gains 'L. M.'; Hindi line unchanged"
+  ],
+  "audio": [
+   "hi1 +0.16s",
+   "en1 +1.28s"
+  ],
+  "transcript": {
+   "hi1": "भाई इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at seven and we still have to cross the city. L. M."
+  }
+ },
+ {
+  "tag": "<prosody slow>",
+  "group": "ssml",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +5.76s",
+   "en1 +9.12s"
+  ],
+  "transcript": {
+   "hi1": "लेस दैन प्रोसिडी रेट इक्वल्स स्लो, ग्रेटर दैन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया। लेस दैन बाय प्रोसिडी, ग्रेटर दैन।",
+   "en1": "Less than prosody, rate equals slow, greater than, the train leaves at 7, and we still have to cross the city. Less than, by prosody, greater than."
+  }
+ },
+ {
+  "tag": "<amazon:emotion>",
+  "group": "ssml",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [],
+  "audio": [
+   "hi1 +9.44s",
+   "en1 +12.64s"
+  ],
+  "transcript": {
+   "hi1": "लेस दैन अमेज़न, इमोशन नेम इक्वल्स एक्साइटेड, इंटेंसिटी इक्वल्स हाई, ग्रेटर दैन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया। लेस दैन बाय अमेज़न, इमोशन ग्रेटर दैन।",
+   "en1": "Less than Amazon, emotion name equals excited, intensity equals high, greater than the train leaves at 7 and we still have to cross the city. Less than by Amazon, emotion greater than."
+  }
+ },
+ {
+  "tag": "<mstts:express-as>",
+  "group": "ssml",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +10.16s",
+   "en1 +12.00s"
+  ],
+  "transcript": {
+   "hi1": "लेस दैन एम एस टी टीज़ एक्सप्रेस ऐज़ स्टाइल इक्वल्स चीयरफुल। ग्रेटर दैन। भाई, इतना ट्रैफिक था कि मैं एक घंटे लेट हो गया। लेस दैन। बाय एम एस टी टीज़ एक्सप्रेस ऐज़ ग्रेटर दैन।",
+   "en1": "Less than MSTTs express as style equals cheerful greater than. The train leaves at 7 and we still have to cross the city. Less than by MSTTs express as greater than."
+  }
+ },
+ {
+  "tag": "{happy}",
+  "group": "other syntax",
+  "verdict": "silently ignored",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 -0.40s",
+   "en1 p=0.804"
+  ],
+  "transcript": {
+   "hi1": "भाई इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[emotion: happy]",
+  "group": "other syntax",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "en1": "tag word heard: emotion"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +0.80s",
+   "en1 +1.68s"
+  ],
+  "transcript": {
+   "hi1": "इमोशन, हैप्पी भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Emotion, happy. The train leaves at 7, and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<emotion=happy>",
+  "group": "other syntax",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +3.76s",
+   "en1 +5.52s"
+  ],
+  "transcript": {
+   "hi1": "लेस देन इमोशन इक्वल्स हैप्पी, ग्रेटर देन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Less than emotion equals happy. Greater than the train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "<happy intensity>",
+  "group": "other syntax",
+  "verdict": "spoken aloud",
+  "spoken": {
+   "hi1": "markup read out loud",
+   "en1": "markup read out loud"
+  },
+  "warnings": [
+   "'<happy' was resolved to '<happy>'",
+   "Some of the audio could not be quality-checked, so it may contain mistakes."
+  ],
+  "audio": [
+   "hi1 +2.56s",
+   "en1 +3.20s"
+  ],
+  "transcript": {
+   "hi1": "इंटेंसिटी इक्वल्स हाई ग्रेटर दैन भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "Intensity equals high greater than. The train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[happy]",
+  "group": "other syntax",
+  "verdict": "silently ignored",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 -0.16s",
+   "en1 p=0.105"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7 and we still have to cross the city."
+  }
+ },
+ {
+  "tag": "[HAPPY]",
+  "group": "other syntax",
+  "verdict": "silently ignored",
+  "spoken": {},
+  "warnings": [],
+  "audio": [
+   "hi1 +0.64s",
+   "en1 p=0.071"
+  ],
+  "transcript": {
+   "hi1": "भाई, इतना ट्रैफिक था कि मैं 1 घंटे लेट हो गया।",
+   "en1": "The train leaves at 7, and we still have to cross the city."
+  }
+ }
+]

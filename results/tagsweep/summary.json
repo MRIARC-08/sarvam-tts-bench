@@ -1,0 +1,31 @@
+{
+ "tags_tested": 64,
+ "base_lines": 2,
+ "takes_per_condition": 6,
+ "verdicts": {
+  "silently ignored": 7,
+  "applied": 16,
+  "remapped with a warning, no audible change": 1,
+  "spoken aloud": 33,
+  "applied, remapped with a warning": 6,
+  "unclear": 1
+ },
+ "spend_inr_sweep": 62.18,
+ "requests": {
+  "tts": 897,
+  "stt": 668
+ },
+ "by_group": {
+  "documented emotion": 8,
+  "documented sound": 4,
+  "case variant": 5,
+  "undocumented emotion": 14,
+  "other-vendor sound": 12,
+  "angle-bracket sound": 6,
+  "parenthetical": 3,
+  "ssml": 6,
+  "other syntax": 6
+ },
+ "model": "bulbul:v4-pro",
+ "temperature": 0.6
+}
