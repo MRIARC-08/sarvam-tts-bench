@@ -108,6 +108,26 @@
     <span class="hi" lang="hi">2350</span> for <span class="hi" lang="hi">दो हज़ार तीन सौ पचास</span>,
     <span class="hi" lang="hi">KYC</span> as <span class="hi" lang="hi">के वाई सी</span>.</p>
 
+    <p class="sub">The floor, measured</p>
+    <p>Before any of this can be read as the voice getting words wrong, the same transcriber
+    and the same scorer have to be pointed at speech where nothing was synthesised.
+    <span data-fill="floorN">280</span> recordings from the FLEURS Hindi set, real people
+    reading a sentence aloud, drawn at random from the 418 in its test split:
+    <span data-fill="floorWer">3.86%</span> word error,
+    <span data-fill="floorWerCi">3.20–4.57%</span>. The headline rate sits at that floor, so it
+    is a ceiling on what this bench can detect rather than a measure of the voice.</p>
+    <table class="floor">
+      <thead>
+        <tr><th>Rate</th><th class="num">Human speech</th><th class="num">v3</th><th class="num">Flash</th><th class="num">Latest</th></tr>
+      </thead>
+      <tbody id="floorRows"></tbody>
+    </table>
+    <p class="note">Human speech is FLEURS Hindi: read, Wikipedia-style sentences, longer and
+    denser than the 150 lines above, so it is a harder listen than these clips. Read that column
+    as a reference point from the same instrument, not as a strict lower bound on the models.
+    The strict rate is what makes the floor visible: it lands in the same place whether or not a
+    voice was involved, which is what a rate dominated by spelling and script looks like.</p>
+
     <p class="sub">What the normaliser does to the number</p>
     <p>The headline is not a plain word error rate. It is what the same
     <span data-fill="clips">450</span> transcripts score after six cumulative steps, each added
