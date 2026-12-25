@@ -1,0 +1,72 @@
+{
+ "lines": 150,
+ "iters": 2000,
+ "wer": {
+  "v3": 4.28,
+  "flash": 3.76,
+  "latest": 3.89
+ },
+ "pairs": [
+  {
+   "a": "v3",
+   "b": "flash",
+   "diff": 0.53,
+   "lo": -0.12,
+   "hi": 1.25,
+   "p": 0.194,
+   "iters": 2000
+  },
+  {
+   "a": "v3",
+   "b": "latest",
+   "diff": 0.4,
+   "lo": -0.39,
+   "hi": 1.24,
+   "p": 0.439,
+   "iters": 2000
+  },
+  {
+   "a": "flash",
+   "b": "latest",
+   "diff": -0.13,
+   "lo": -0.8,
+   "hi": 0.53,
+   "p": 0.839,
+   "iters": 2000
+  }
+ ],
+ "cer_phonetic": {
+  "v3": {
+   "cer": 3.12,
+   "chars": 3657,
+   "macro": 3.3
+  },
+  "flash": {
+   "cer": 3.06,
+   "chars": 3657,
+   "macro": 3.29
+  },
+  "latest": {
+   "cer": 3.06,
+   "chars": 3657,
+   "macro": 3.31
+  }
+ },
+ "cer_plain": {
+  "v3": {
+   "cer": 9.84,
+   "chars": 7286,
+   "macro": 10.44
+  },
+  "flash": {
+   "cer": 9.65,
+   "chars": 7286,
+   "macro": 10.26
+  },
+  "latest": {
+   "cer": 9.77,
+   "chars": 7286,
+   "macro": 10.42
+  }
+ }
+}

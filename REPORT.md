@@ -36,18 +36,24 @@ A naive word error rate on this data is mostly noise. Speech-to-text writes Hind
 | `wer_strict` | Any difference at all after punctuation and tag removal. |
 | `wer_literal` | Same, but numbers are normalised to digits on both sides. |
 | `wer` (headline) | A word also counts as correct when its consonant skeleton matches, so `account` equals `अकाउंट`. Numbers must still match exactly. |
-| `phonetic_cer` | Character error rate over the whole line's consonant skeleton, which is indifferent to script and to where a word was split. |
+| `cer` | Character error rate over the whole line's consonant skeleton, which is indifferent to script and to where a word was split. Reported as a corpus ratio, character edits over reference characters, like the word rates above it. |
+
+`normaliser_steps.py` walks the ladder from a raw exact match to the headline: 16.8% raw, 13.2% after script and punctuation, 10.5% once numbers are normalised, 4.3% after consonant matching (bulbul v3). `results/normaliser_steps.json` holds every step for all three models, and the site prints it as a table.
 
 
 ## Headline
 
-| Model | Lines | Words | WER (headline) | 95% CI | WER literal | WER strict | phonetic CER |
+| Model | Lines | Words | WER (headline) | 95% CI | WER literal | WER strict | CER |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bulbul v3 | 150 | 1517 | **4.28%** | 3.01-5.80% | 10.48% | 12.77% | 3.30% |
-| bulbul v4 Flash | 150 | 1517 | **3.76%** | 2.65-4.99% | 9.69% | 11.97% | 3.29% |
-| Sarvam's latest TTS model (limited access) | 150 | 1517 | **3.89%** | 2.76-5.19% | 9.89% | 12.17% | 3.31% |
+| bulbul v3 | 150 | 1517 | **4.28%** | 3.01-5.80% | 10.48% | 13.20% | 3.12% |
+| bulbul v4 Flash | 150 | 1517 | **3.76%** | 2.65-4.99% | 9.69% | 12.42% | 3.06% |
+| Sarvam's latest TTS model (limited access) | 150 | 1517 | **3.89%** | 2.76-5.19% | 9.89% | 12.61% | 3.06% |
 
-Read the confidence intervals before reading the ranking: they overlap, so on 150 lines the three models are not reliably different from each other on word accuracy. What the numbers do show is a floor. Every model is above 96% on the headline metric, and most of what remains is measurement, not speech (see the failure section).
+Read the intervals before reading the ranking: they overlap, and the paired test agrees, so on 150 lines the three models are not reliably different from each other on word accuracy. What the numbers do show is a floor. Every model is above 96% on the headline metric, and most of what remains is measurement, not speech (see the failure section).
+
+The three models ran on the same 150 lines, so the sharper comparison is paired: resample the lines once and score both models on that same draw, which cancels the noise each line contributes to both. No pair separates. bulbul v3 minus v4 Flash is +0.53 points, 95% interval -0.12 to +1.25, p = 0.19. v3 minus the latest model is +0.40, -0.39 to +1.24, p = 0.44. v4 Flash minus the latest model is -0.13, -0.80 to +0.53, p = 0.84. Positive means the second model did better. `compare.py` writes `results/paired.json`, and the site computes the same numbers in the browser from `scores.json`.
+
+CER sits close to the word rate (3.1% against 3.9%). That is what you would see if the errors were whole words rather than near-miss spellings: when this voice loses something it tends to lose all of it.
 
 
 ## Where the words break, by category
@@ -143,7 +149,9 @@ pip install -r requirements.txt   # numpy only
 cp .env.example .env             # add your key and the latest model id
 python run_tts.py                # render every line on every model
 python run_stt.py                # round-trip every clip
-python score.py                  # word error rates
+python score.py                  # word error rates, character error rate
+python compare.py                # paired comparison between the three models
+python normaliser_steps.py       # what each normalisation step does to the rate
 python tags.py && python tag_score.py && python acoustics.py
 python build_report.py           # rebuild this file
 ```
