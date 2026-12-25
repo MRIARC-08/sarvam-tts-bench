@@ -8,13 +8,13 @@
   var ROOT = [
     "../",
     "./",
-    "https://raw.githubusercontent.com/MRiARC/sarvam-tts-bench/main/"
+    "https://raw.githubusercontent.com/MRIARC-08/sarvam-tts-bench/main/"
   ];
   var DATA = ROOT.map(function (base) { return base + "results/"; });
   var AUDIO = [
     "../audio/",
     "./audio/",
-    "https://raw.githubusercontent.com/MRiARC/sarvam-tts-bench/main/audio/"
+    "https://raw.githubusercontent.com/MRIARC-08/sarvam-tts-bench/main/audio/"
   ];
 
   var LABEL = {

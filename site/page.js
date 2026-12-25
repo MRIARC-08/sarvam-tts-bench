@@ -9,12 +9,12 @@
   var DATA = [
     "../results/",
     "./results/",
-    "https://raw.githubusercontent.com/MRiARC/sarvam-tts-bench/main/results/"
+    "https://raw.githubusercontent.com/MRIARC-08/sarvam-tts-bench/main/results/"
   ];
   var AUDIO = [
     "../audio/",
     "./audio/",
-    "https://raw.githubusercontent.com/MRiARC/sarvam-tts-bench/main/audio/"
+    "https://raw.githubusercontent.com/MRIARC-08/sarvam-tts-bench/main/audio/"
   ];
 
   var LABEL = {
