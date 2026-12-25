@@ -1,0 +1,21 @@
+{
+ "corpus": "FLEURS hi_in test, human read speech",
+ "sentences": 280,
+ "words": 6975,
+ "audio_minutes": 54.3,
+ "wer": 3.86,
+ "wer_lo": 3.2,
+ "wer_hi": 4.57,
+ "wer_strict": 12.99,
+ "wer_strict_lo": 12.1,
+ "wer_strict_hi": 13.88,
+ "phonetic_cer": 1.73,
+ "cer_lo": 1.32,
+ "cer_hi": 2.21,
+ "plain_cer_words": 12.85,
+ "sentences_without_error": 155,
+ "per_sentence_wer_median": 0.0,
+ "per_sentence_wer_p90": 11.11,
+ "iters": 2000,
+ "seed": 7
+}
