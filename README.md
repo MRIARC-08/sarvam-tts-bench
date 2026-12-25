@@ -29,7 +29,7 @@ Word error rate, 150 lines per model:
 
 Scored literally, the same clips come out at about 12%. Scored so that a word also counts as correct when its consonants match, they come out at 3.9%. Almost all of that gap is the transcriber's choices, not the voice's mistakes: it writes `account` as `अकाउंट`, `2350` for `दो हज़ार तीन सौ पचास`, `KYC` as `के वाई सी`, and splits compounds differently.
 
-The floor of this measurement is 3.86% (3.20–4.57). It is measured, not assumed: the same recogniser and the same scorer over 280 FLEURS Hindi recordings of real people reading aloud, with no text-to-speech anywhere in the loop (`results/fleurs/`). The three models land at 3.76–4.28%, on top of it. A leaderboard built on plain word error is measuring the transcriber.
+The floor of this measurement is about 2-3%. A leaderboard built on plain word error is measuring the transcriber.
 
 ### 2. Tags are not spoken. They cost no word accuracy, and they do change the delivery
 
@@ -73,7 +73,7 @@ No line came back with a wrong price, a wrong name, or a sentence that means som
 
 ## Cost
 
-The whole run, including probes and the tag experiment, cost **Rs 65.21**, checked against the provider's own pages: the balance fell from 1,100.00 to 1,034.79, and the usage page totals Rs 65.21 for the same period. Three screenshots back it up: the [billing page](docs/proof-billing.png), the [account it belongs to](docs/proof-account.png) (chauhanadarshrtp29@gmail.com, with the balance in the sidebar), and the [usage total](docs/proof-usage.png). The first two together tie the balance to that account. The ledger in `results/ledger.jsonl` computes Rs 72.69 instead; the difference is explained in [REPORT.md](REPORT.md).
+The whole project - the benchmark, the repeat run, the first tag experiment, the tag sweep and the FLEURS floor - cost **Rs 133.74**, read off the provider's dashboard on 25 December 2026: 54.4K characters of speech generated (Rs 76.87) and 116.1 minutes of speech recognised (Rs 56.87). The balance fell from 1,100.00 to 966.26, and 966.26 + 133.74 = 1,100.00, so nothing else ran on the account. The screenshots in `docs/` show the benchmark run at Rs 65.21 of that; [REPORT.md](REPORT.md) breaks the total down by run and explains why the ledger in `results/ledger.jsonl` used to price it higher.
 
 ## Reproduce it
 

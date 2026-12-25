@@ -11,7 +11,12 @@ BASE = "https://api.sarvam.ai"
 MAX_RETRIES = 2
 BACKOFF = (4, 12)
 # Rupees. TTS is billed per 1,000 characters rounded to the nearest character.
-TTS_PRICE_PER_KCHAR = {"bulbul:v3": 3.0, "default": 2.0}
+# bulbul:v4-pro is billed at 1.00: on 25 December 2026 the provider's dashboard
+# showed Rs 76.87 for 54.4K characters, which v3 (7,469 at 3.00) and v4 Flash
+# (7,499 at 2.00) only explain if the remaining 39.4K v4-pro characters cost
+# 39.52. The public pricing page lists v4 Flash at 2.00 and v3 at 3.00 and does
+# not list v4-pro at all. Records written before this date carry the old 2.00.
+TTS_PRICE_PER_KCHAR = {"bulbul:v3": 3.0, "bulbul:v4-pro": 1.0, "default": 2.0}
 STT_PRICE_PER_MINUTE = 0.49
 NO_RETRY = {400, 401, 402, 403}
 

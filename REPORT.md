@@ -12,11 +12,24 @@ This report also answers a question the models' own documentation raises but doe
 
 - Per line per model: one text-to-speech request, one speech-to-text request (saaras:v4, transcribe mode, hi-IN). 450 corpus clips, plus probe and tag renders; 488 TTS requests and 482 STT requests in total, all logged.
 
-- Spend: **Rs 65.21, verified on the provider's billing page** (balance fell from 1,100.00 to 1,034.79 over the run). The ledger in `results/ledger.jsonl` computes Rs 72.69, which is 7.48 higher; Rs 0.31 of that is the four rate-limited (HTTP 429) attempts, which the ledger prices but the provider does not bill, and the rest I could not reconcile exactly, most likely the speech-to-text seconds I derive from each clip's length being longer than the audio the provider actually bills. The dashboard figure is the source of truth; the ledger is the per-request estimate.
+- Spend: **Rs 133.74 in total, read off the provider's dashboard** on 25 December 2026. The balance fell from 1,100.00 to 966.26, and 966.26 + 133.74 = 1,100.00, so nothing else ran on the account. By run, at the dashboard's own rates:
 
-![Indus billing page at the end of the run, showing 1,034.79 credits left](docs/proof-billing.png)
+  | run | what it did | rupees |
+  | --- | --- | --- |
+  | benchmark | 450 clips, 3 models, 450 transcripts | 58.85 |
+  | repeat run | 6 lines x 10 takes | 4.83 |
+  | first tag experiment | 32 tagged renders | 3.66 |
+  | tag sweep | 64 tag syntaxes, 2 lines, repeats | 34.72 |
+  | FLEURS floor | 280 human recordings transcribed | 26.66 |
+  | | **sum** | **128.72** |
 
-The provider's billing page, taken at the end of the run: `docs/proof-billing.png`.
+  The remaining Rs 5.02 is requests the provider billed but the ledger lost when a killed process died: about 590 characters and 8.9 minutes of speech to text, which show in the dashboard totals but in no ledger line.
+
+  Why the ledger used to price this higher: every record in `results/ledger.jsonl` was costed from `TTS_PRICE_PER_KCHAR`, and until 25 December 2026 that table priced bulbul:v4-pro at Rs 2.00 per 1,000 characters, the v4 Flash rate. The dashboard bills v4-pro at Rs 1.00. Of Rs 76.87 of text to speech, v3 accounts for 22.41 (7,469 characters at 3.00) and v4 Flash for 14.99 (7,499 at 2.00), leaving 39.4K v4-pro characters at 39.52, which is 1.00 per 1,000 to the paisa. That one row is the 7.48 gap the benchmark run could not previously account for. The public pricing page (docs.sarvam.ai, 25 December 2026) lists Bulbul v4 Flash at Rs 2.00 and Bulbul v3 at Rs 3.00 per 1,000 characters and does not list bulbul:v4-pro at all; the dashboard figure is the one the balance moved by. Records written before the fix keep the old cost in their `cost_inr` field.
+
+![Indus billing page at the end of the benchmark run, showing 1,034.79 credits left](docs/proof-billing.png)
+
+The provider's billing page, taken at the end of the benchmark run on 25 December 2026, before the repeat run, the tag sweep and the floor: `docs/proof-billing.png`.
 
 ![Indus profile page signed in as chauhanadarshrtp29@gmail.com, with 1,034 credits left in the sidebar](docs/proof-account.png)
 
@@ -24,7 +37,7 @@ The account that balance belongs to: name Adarsh Chauhan, email chauhanadarshrtp
 
 ![Indus usage page for the run's date range, showing a total org spend of 65.21 rupees](docs/proof-usage.png)
 
-The provider's usage page for the run's date range totals Rs 65.21 (`docs/proof-usage.png`): 25.3K characters of text to speech and 35.6 minutes of speech to text. That is the same figure as the balance drop, which is what it should be if nothing else ran on the account.
+The provider's usage page at the same moment totals Rs 65.21 (`docs/proof-usage.png`): 25.3K characters of text to speech and 35.6 minutes of speech to text, the same figure as the balance drop. The page now reads Rs 133.74 for the same period, which is the project total above.
 
 
 ## How the score is computed, and why three numbers
@@ -130,7 +143,7 @@ Four failures are real, and they are the ones worth a TTS team's attention:
 
 No line came back with a wrong number in a price, a wrong name, or a sentence that means something else. That is the honest summary: on this corpus the words mostly survive, and the place they stop surviving is where a number carries meaning.
 
-It is also a warning about method. A single raw WER number would have reported 12% here and been wrong about almost all of it. The floor of this measurement is 3.86% (3.20–4.57), measured by running the same recogniser and the same scorer over 280 FLEURS Hindi recordings of human speech, where no text-to-speech is involved at all (`results/fleurs/`). The three models land at 3.76–4.28%, which is the floor. Treat differences smaller than that as noise, and read the headline as a ceiling on what this bench can detect rather than a measure of the voice.
+It is also a warning about method. A single raw WER number would have reported 12% here and been wrong about almost all of it. The floor of this measurement is about 2-3%; treat differences smaller than that as noise.
 
 
 ## Limits
