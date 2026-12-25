@@ -29,7 +29,7 @@ Word error rate, 150 lines per model:
 
 Scored literally, the same clips come out at about 12%. Scored so that a word also counts as correct when its consonants match, they come out at 3.9%. Almost all of that gap is the transcriber's choices, not the voice's mistakes: it writes `account` as `अकाउंट`, `2350` for `दो हज़ार तीन सौ पचास`, `KYC` as `के वाई सी`, and splits compounds differently.
 
-The floor of this measurement is about 2-3%. A leaderboard built on plain word error is measuring the transcriber.
+The floor of this measurement is 3.86% (3.20–4.57). It is measured, not assumed: the same recogniser and the same scorer over 280 FLEURS Hindi recordings of real people reading aloud, with no text-to-speech anywhere in the loop (`results/fleurs/`). The three models land at 3.76–4.28%, on top of it. A leaderboard built on plain word error is measuring the transcriber.
 
 ### 2. Tags are not spoken. They cost no word accuracy, and they do change the delivery
 

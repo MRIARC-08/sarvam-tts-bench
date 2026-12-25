@@ -191,6 +191,21 @@ th.num:first-of-type,td.num:first-of-type{padding-left:18px}
   margin-top:2px;
   white-space:nowrap;
 }
+.floor th:first-child,.floor td.metric{width:28%}
+.floor .num{width:18%}
+.floor td.metric{font-size:16px}
+.floor thead th{white-space:normal;text-align:right}
+.floor thead th:first-child{text-align:left}
+.floor th.num,.floor td.num{padding-left:16px}
+.floor td.num em{
+  display:block;
+  font-style:normal;
+  font-size:11px;
+  line-height:1.4;
+  color:var(--faint);
+  margin-top:2px;
+  white-space:nowrap;
+}
 .pairs th:first-child,.pairs td.pair{width:34%}
 .pairs th:nth-child(2),.pairs td:nth-child(2){width:17%}
 .pairs th:nth-child(3),.pairs td:nth-child(3){width:31%}
@@ -267,6 +282,9 @@ footer p{margin:0;max-width:none}
   .scores .num{width:30%}
   .scores.wide th:first-child,.scores.wide td.model{width:34%}
   .scores.wide .num{width:22%}
+  .floor th:first-child,.floor td.metric{width:30%}
+  .floor .num{width:17.5%}
+  .floor td.num em{font-size:10px}
   .scores.wide th.num,.scores.wide td.num{padding-left:10px}
   .scores td.num em{font-size:10px}
   .pairs th:first-child,.pairs td.pair{width:30%}

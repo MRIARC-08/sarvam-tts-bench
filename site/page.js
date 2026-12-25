@@ -387,6 +387,34 @@
     });
   }
 
+  // The floor: the same transcriber and scorer on human speech, where nothing was
+  // synthesised. Every cell carries its interval because the point of the table is
+  // that the models sit on top of the floor rather than above it.
+  var FLOOR_ROWS = [
+    ["wer", "Word error"],
+    ["strict", "Word error, strict"],
+    ["cer", "Character error"]
+  ];
+
+  function renderFloor(compare, host) {
+    FLOOR_ROWS.forEach(function (row) {
+      var key = row[0];
+      var human = compare.human;
+      var tr = document.createElement("tr");
+      var cells = ['<td class="metric">' + row[1] + "</td>",
+        '<td class="num">' + human[key].toFixed(2) + "%" +
+          "<em>" + human[key + "_lo"].toFixed(2) + "\u2013" + human[key + "_hi"].toFixed(2) + "%</em></td>"];
+      MODELS.forEach(function (m) {
+        var model = compare.models[m];
+        if (!model) return;
+        cells.push('<td class="num">' + model[key].toFixed(2) + "%" +
+          "<em>" + model[key + "_lo"].toFixed(2) + "\u2013" + model[key + "_hi"].toFixed(2) + "%</em></td>");
+      });
+      tr.innerHTML = cells.join("");
+      host.appendChild(tr);
+    });
+  }
+
   var SHORT = { v3: "v3", flash: "Flash", latest: "latest" };
 
   function sign(value, digits) {
@@ -500,10 +528,12 @@
     load("acoustics.json"),
     load("summary.json"),
     repeats,
-    load("normaliser_steps.json").catch(function () { return null; })
+    load("normaliser_steps.json").catch(function () { return null; }),
+    load("fleurs/compare.json").catch(function () { return null; })
   ]).then(function (all) {
     var rows = all[0], tags = all[1], acoustics = all[2], summary = all[3], takes = all[4];
     var steps = all[5];
+    var floor = all[6];
 
     var byKey = {};
     rows.forEach(function (r) { byKey[r.line_id + "|" + r.model] = r; });
@@ -533,6 +563,12 @@
     renderHow(byKey, rows, summary);
     renderScores(rows, document.getElementById("scoreRows"));
     renderPairs(rows, document.getElementById("pairRows"));
+    if (floor) {
+      fill("floorN", String(floor.human.sentences));
+      fill("floorWer", floor.human.wer.toFixed(2) + "%");
+      fill("floorWerCi", floor.human.wer_lo.toFixed(2) + "\u2013" + floor.human.wer_hi.toFixed(2) + "%");
+      renderFloor(floor, document.getElementById("floorRows"));
+    }
     renderNorm(steps, document.getElementById("normRows"));
     fill("clips", String(rows.length));
     renderTags(tags, acoustics, document.getElementById("tagRows"));

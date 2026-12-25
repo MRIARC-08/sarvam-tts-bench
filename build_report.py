@@ -180,8 +180,12 @@ A("\nNo line came back with a wrong number in a price, a wrong name, or a senten
   "something else. That is the honest summary: on this corpus the words mostly survive, and the "
   "place they stop surviving is where a number carries meaning.\n")
 A("It is also a warning about method. A single raw WER number would have reported 12% here and "
-  "been wrong about almost all of it. The floor of this measurement is about 2-3%; treat "
-  "differences smaller than that as noise.\n")
+  "been wrong about almost all of it. The floor of this measurement is 3.86% (3.20-4.57), "
+  "measured by running the same recogniser and the same scorer over 280 FLEURS Hindi recordings "
+  "of human speech, where no text-to-speech is involved at all (results/fleurs/). The three "
+  "models land at 3.76-4.28%, which is the floor. Treat differences smaller than that as noise, "
+  "and read the headline as a ceiling on what this bench can detect rather than a measure of "
+  "the voice.\n")
 
 A("\n## Limits\n")
 A("- One voice per model, one language, one transcriber. A different voice may break differently.\n"

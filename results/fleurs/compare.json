@@ -1,0 +1,53 @@
+{
+ "human": {
+  "sentences": 280,
+  "words": 6975,
+  "minutes": 54.3,
+  "wer": 3.86,
+  "wer_lo": 3.2,
+  "wer_hi": 4.57,
+  "strict": 12.99,
+  "strict_lo": 12.1,
+  "strict_hi": 13.88,
+  "cer": 1.73,
+  "cer_lo": 1.32,
+  "cer_hi": 2.21
+ },
+ "models": {
+  "flash": {
+   "wer": 3.76,
+   "wer_lo": 2.65,
+   "wer_hi": 4.99,
+   "strict": 12.42,
+   "strict_lo": 10.01,
+   "strict_hi": 15.05,
+   "cer": 3.06,
+   "cer_lo": 2.2,
+   "cer_hi": 4.06
+  },
+  "latest": {
+   "wer": 3.89,
+   "wer_lo": 2.76,
+   "wer_hi": 5.19,
+   "strict": 12.61,
+   "strict_lo": 10.13,
+   "strict_hi": 15.34,
+   "cer": 3.06,
+   "cer_lo": 2.22,
+   "cer_hi": 4.05
+  },
+  "v3": {
+   "wer": 4.28,
+   "wer_lo": 3.01,
+   "wer_hi": 5.8,
+   "strict": 13.2,
+   "strict_lo": 10.73,
+   "strict_hi": 15.97,
+   "cer": 3.12,
+   "cer_lo": 2.2,
+   "cer_hi": 4.29
+  }
+ },
+ "iters": 2000,
+ "seed": 7
+}

@@ -68,6 +68,34 @@ def boot(sel, e, n, iters=ITERS):
     return vals[int(0.025 * iters)], vals[int(0.975 * iters)]
 
 
+def models():
+    """The same three numbers for the TTS clips, with the same bootstrap.
+
+    The bench's summary.json carries word and character intervals but no strict
+    interval, and this table needs all three side by side, so they are computed
+    here from the per-line counts in scores.json.
+    """
+    by_model = {}
+    for r in json.load(open("results/scores.json", encoding="utf-8")):
+        by_model.setdefault(r["model"], []).append(r)
+    out = {}
+    for m, sel in by_model.items():
+        w, sl, c = (ratio(sel, "edits", "ref_words"),
+                    ratio(sel, "strict_edits", "strict_words"),
+                    ratio(sel, "cer_edits", "cer_chars"))
+        out[m] = {
+            "wer": round(w, 2), "wer_lo": round(boot(sel, "edits", "ref_words")[0], 2),
+            "wer_hi": round(boot(sel, "edits", "ref_words")[1], 2),
+            "strict": round(sl, 2),
+            "strict_lo": round(boot(sel, "strict_edits", "strict_words")[0], 2),
+            "strict_hi": round(boot(sel, "strict_edits", "strict_words")[1], 2),
+            "cer": round(c, 2),
+            "cer_lo": round(boot(sel, "cer_edits", "cer_chars")[0], 2),
+            "cer_hi": round(boot(sel, "cer_edits", "cer_chars")[1], 2),
+        }
+    return out
+
+
 def main():
     rs = rows()
     wer = ratio(rs, "edits", "ref_words")
@@ -106,6 +134,18 @@ def main():
     print("phonetic CER %4.2f%% (%.2f-%.2f)" % (pcer, clo, chi))
     print("exact sentences %d/%d, median per-sentence WER %.1f%%"
           % (clean, len(rs), summary["per_sentence_wer_median"]))
+
+    compare = {
+        "human": {"sentences": len(rs), "words": summary["words"],
+                  "minutes": summary["audio_minutes"],
+                  "wer": round(wer, 2), "wer_lo": round(wlo, 2), "wer_hi": round(whi, 2),
+                  "strict": round(strict, 2), "strict_lo": round(slo, 2),
+                  "strict_hi": round(shi, 2),
+                  "cer": round(pcer, 2), "cer_lo": round(clo, 2), "cer_hi": round(chi, 2)},
+        "models": models(),
+        "iters": ITERS, "seed": SEED,
+    }
+    json.dump(compare, open(OUT + "/compare.json", "w", encoding="utf-8"), indent=1)
 
     bench = json.load(open("results/summary.json", encoding="utf-8"))["models"]
     print("\nbeside the bench (same recogniser, same scorer):")
