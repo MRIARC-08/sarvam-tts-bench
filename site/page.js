@@ -375,13 +375,70 @@
       var sel = rows.filter(function (r) { return r.model === model; });
       if (!sel.length) return;
       var range = window.bench.interval(sel, 2000);
+      var chars = window.bench.cerInterval(sel, 2000);
       var tr = document.createElement("tr");
       tr.innerHTML =
         '<td class="model">' + esc(LABEL[model]) + "</td>" +
         '<td class="num">' + window.bench.werOf(sel).toFixed(2) + "%</td>" +
-        '<td class="num">' + range[0].toFixed(2) + "–" + range[1].toFixed(2) + "%</td>";
+        '<td class="num">' + range[0].toFixed(2) + "–" + range[1].toFixed(2) + "%</td>" +
+        '<td class="num">' + window.bench.cerOf(sel).toFixed(2) + "%" +
+          "<em>" + chars[0].toFixed(2) + "–" + chars[1].toFixed(2) + "%</em></td>";
       host.appendChild(tr);
     });
+  }
+
+  var SHORT = { v3: "v3", flash: "Flash", latest: "latest" };
+
+  function sign(value, digits) {
+    return (value >= 0 ? "+" : "\u2212") + Math.abs(value).toFixed(digits);
+  }
+
+  // Every pair of models, compared on the same lines. The rows arrive from
+  // scores.json, so the pairing is by line id and both models are scored on the
+  // same resample.
+  function renderPairs(rows, host) {
+    var by = {};
+    rows.forEach(function (r) { (by[r.line_id] = by[r.line_id] || {})[r.model] = r; });
+    var lines = Object.keys(by).sort();
+    var pairs = [["v3", "flash"], ["v3", "latest"], ["flash", "latest"]];
+    var smallest = 1;
+
+    pairs.forEach(function (pair) {
+      var a = lines.map(function (l) { return by[l][pair[0]]; });
+      var b = lines.map(function (l) { return by[l][pair[1]]; });
+      if (a.indexOf(undefined) !== -1 || b.indexOf(undefined) !== -1) return;
+      var result = window.bench.paired(a, b, 2000);
+      smallest = Math.min(smallest, result.p);
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td class="pair">' + esc(SHORT[pair[0]] + " vs " + SHORT[pair[1]]) + "</td>" +
+        '<td class="num">' + sign(result.diff, 2) + "</td>" +
+        '<td class="num">' + sign(result.lo, 2) + " to " + sign(result.hi, 2) + "</td>" +
+        '<td class="num">' + result.p.toFixed(2) + "</td>";
+      host.appendChild(tr);
+    });
+    fill("minP", smallest.toFixed(2));
+  }
+
+  // The normaliser ladder from results/normaliser_steps.json: the rate after
+  // each cumulative step, and the change that step made.
+  function renderNorm(steps, host) {
+    if (!steps || !steps.steps) return;
+    steps.steps.forEach(function (row) {
+      var tr = document.createElement("tr");
+      var cells = MODELS.map(function (model) {
+        var change = row.delta[model];
+        return '<td class="num">' + row.wer[model].toFixed(2) + "%" +
+          (change == null ? "" : "<em>" + sign(change, 2) + "</em>") + "</td>";
+      }).join("");
+      tr.innerHTML = '<td class="step"><b>' + esc(row.name) + "</b><span>" +
+        esc(row.note) + "</span></td>" + cells;
+      host.appendChild(tr);
+    });
+    var last = steps.steps[steps.steps.length - 1];
+    var before = steps.steps[steps.steps.length - 2];
+    fill("preSkel", before.wer.v3.toFixed(1) + "%");
+    fill("skel", last.wer.v3.toFixed(1) + "%");
   }
 
   function renderTags(tags, acoustics, host) {
@@ -442,9 +499,11 @@
     load("tags_scores.json"),
     load("acoustics.json"),
     load("summary.json"),
-    repeats
+    repeats,
+    load("normaliser_steps.json").catch(function () { return null; })
   ]).then(function (all) {
     var rows = all[0], tags = all[1], acoustics = all[2], summary = all[3], takes = all[4];
+    var steps = all[5];
 
     var byKey = {};
     rows.forEach(function (r) { byKey[r.line_id + "|" + r.model] = r; });
@@ -473,6 +532,9 @@
     fillNotes(takes);
     renderHow(byKey, rows, summary);
     renderScores(rows, document.getElementById("scoreRows"));
+    renderPairs(rows, document.getElementById("pairRows"));
+    renderNorm(steps, document.getElementById("normRows"));
+    fill("clips", String(rows.length));
     renderTags(tags, acoustics, document.getElementById("tagRows"));
     followScroll();
   }).catch(function (error) {

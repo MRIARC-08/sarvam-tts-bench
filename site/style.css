@@ -180,6 +180,40 @@ th.num,td.num{text-align:right;font-family:var(--mono);font-size:14px;color:var(
 th.num:first-of-type,td.num:first-of-type{padding-left:18px}
 .scores th:first-child,.scores td.model{width:50%}
 .scores .num{width:25%}
+.scores.wide th:first-child,.scores.wide td.model{width:40%}
+.scores.wide .num{width:20%}
+.scores td.num em,.norm td.num em{
+  display:block;
+  font-style:normal;
+  font-size:11px;
+  line-height:1.4;
+  color:var(--faint);
+  margin-top:2px;
+  white-space:nowrap;
+}
+.pairs th:first-child,.pairs td.pair{width:34%}
+.pairs th:nth-child(2),.pairs td:nth-child(2){width:17%}
+.pairs th:nth-child(3),.pairs td:nth-child(3){width:31%}
+.pairs th:nth-child(4),.pairs td:nth-child(4){width:14%}
+.pairs td.pair{font-size:16px}
+.norm th:first-child,.norm td.step{width:46%}
+.norm .num{width:18%}
+.scores.wide thead th,.pairs thead th,.norm thead th{white-space:normal;text-align:right}
+.scores.wide thead th:first-child,.pairs thead th:first-child,.norm thead th:first-child{text-align:left}
+.scores.wide th.num,.scores.wide td.num,
+.pairs th.num,.pairs td.num,
+.norm th.num,.norm td.num{padding-left:16px}
+.norm thead th.num,.norm td.num{text-transform:none;letter-spacing:.06em;font-size:11px}
+.norm td.step b{display:block;font-weight:500;font-size:15px;line-height:1.35;color:var(--ink)}
+.norm td.step span{display:block;font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:3px;max-width:30em}
+.sub{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--faint);
+  margin:40px 0 14px;
+}
 .tags th:first-child,.tags td.tag{width:40%}
 .tags td.tag{font-family:var(--mono);font-size:14px;color:var(--ink)}
 .tags .num{width:20%}
@@ -231,6 +265,21 @@ footer p{margin:0;max-width:none}
   th.num,td.num{font-size:13px}
   .scores th:first-child,.scores td.model{width:40%}
   .scores .num{width:30%}
+  .scores.wide th:first-child,.scores.wide td.model{width:34%}
+  .scores.wide .num{width:22%}
+  .scores.wide th.num,.scores.wide td.num{padding-left:10px}
+  .scores td.num em{font-size:10px}
+  .pairs th:first-child,.pairs td.pair{width:30%}
+  .pairs th:nth-child(2),.pairs td:nth-child(2){width:15%}
+  .pairs th:nth-child(3),.pairs td:nth-child(3){width:37%}
+  .pairs th:nth-child(4),.pairs td:nth-child(4){width:14%}
+  .pairs td.num,.pairs th.num{padding-left:10px}
+  .pairs td.pair{font-size:14px}
+  .norm th:first-child,.norm td.step{width:48%}
+  .norm .num{width:17.3%}
+  .norm td.step b{font-size:13.5px}
+  .norm td.step span{font-size:11px}
+  .norm th,td.num{font-size:12px}
   .tags th:first-child,.tags td.tag{width:34%}
   .tags .num{width:22%}
   .tags td.tag{font-size:13px}

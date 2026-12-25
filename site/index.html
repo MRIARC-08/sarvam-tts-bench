@@ -72,22 +72,58 @@
 
   <section id="scores">
     <h2>The scores</h2>
-    <p class="lead">Word error rate over the same lines, with a 95% interval from 2,000 resamples
-    of those lines.</p>
-    <table class="scores">
+    <p class="lead">Word error rate and character error rate over the same
+    <span data-fill="lines">150</span> lines, with a 95% interval from 2,000 resamples of those
+    lines.</p>
+    <table class="scores wide">
       <thead>
-        <tr><th>Model</th><th class="num">WER</th><th class="num">Interval</th></tr>
+        <tr><th>Model</th><th class="num">WER</th><th class="num">95% interval</th><th class="num">CER</th></tr>
       </thead>
       <tbody id="scoreRows"></tbody>
     </table>
-    <p>The intervals overlap. On <span data-fill="lines">150</span> lines these three are not
-    reliably different from each other on word accuracy, so read the table as a floor, not a
-    ranking.</p>
-    <p>Score the same clips literally, counting any difference at all, and they land at
-    <span data-fill="strict">12.8%, 12.0% and 12.2%</span>. Almost all of that gap is the
-    transcriber: <span class="hi" lang="hi">account</span> comes back as <span class="hi" lang="hi">अकाउंट</span>,
+    <p>The three models ran on the same lines, so the sharper test is to compare each pair on the
+    same resample instead of comparing their intervals. That is what the next table does: it
+    resamples the <span data-fill="lines">150</span> lines once and scores both models on that one
+    draw, so the line-to-line noise they share cancels out.</p>
+    <table class="pairs">
+      <thead>
+        <tr><th>Pair, same lines</th><th class="num">Difference</th><th class="num">95% interval</th><th class="num">p</th></tr>
+      </thead>
+      <tbody id="pairRows"></tbody>
+    </table>
+    <p class="note">Difference is the first model's word error rate minus the second's, in points,
+    so positive means the second model did better. The interval is the paired bootstrap on the same
+    resample. p is a paired permutation test over the same lines, 2,000 shuffles.</p>
+    <p>No pair separates. Every interval on the difference includes zero and the smallest p is
+    <span data-fill="minP">0.19</span>, so on <span data-fill="lines">150</span> lines these three
+    cannot be told apart on word accuracy. Read the table as a floor, not a ranking.</p>
+    <p>CER is the same clips scored character by character rather than word by word, on the
+    consonant skeleton the last table below ends at, with the same bootstrap underneath it. It
+    lands close to the word rate, which is what you would see if the errors were whole words
+    rather than near-miss spellings: when this voice loses something it tends to lose all of it.</p>
+    <p>Stop at the third step of the last table, before numbers and consonants are normalised, and
+    the same clips land at <span data-fill="strict">13.2%, 12.4% and 12.6%</span>. Almost all of
+    that gap is the transcriber: <span class="hi" lang="hi">account</span> comes back as
+    <span class="hi" lang="hi">अकाउंट</span>,
     <span class="hi" lang="hi">2350</span> for <span class="hi" lang="hi">दो हज़ार तीन सौ पचास</span>,
     <span class="hi" lang="hi">KYC</span> as <span class="hi" lang="hi">के वाई सी</span>.</p>
+
+    <p class="sub">What the normaliser does to the number</p>
+    <p>The headline is not a plain word error rate. It is what the same
+    <span data-fill="clips">450</span> transcripts score after six cumulative steps, each added
+    because the difference it removes came from the transcriber, not the voice. Every row is the
+    rate after that step, and the change that step made.</p>
+    <table class="norm">
+      <thead>
+        <tr><th>Step</th><th class="num">v3</th><th class="num">Flash</th><th class="num">Latest</th></tr>
+      </thead>
+      <tbody id="normRows"></tbody>
+    </table>
+    <p class="note">The last step carries the headline: matching a word on its consonants takes the
+    rate from <span data-fill="preSkel">10.5%</span> to <span data-fill="skel">4.3%</span>. Without
+    it this bench would report well over twice the errors, most of them spelling and script rather
+    than speech. That is why each step is listed with what it moves, instead of the total being
+    quoted on its own.</p>
   </section>
 
   <section id="tags">

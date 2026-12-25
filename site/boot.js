@@ -1,8 +1,8 @@
-/* The confidence intervals on this page are computed in the browser from
-   results/scores.json. This is the same 2,000-resample bootstrap that
-   build_report.py runs, with CPython's Mersenne Twister and seed(7) ported
-   across, so the intervals come out identical to the ones in REPORT.md
-   instead of merely close. */
+/* The intervals and the paired test on this page are computed in the browser
+   from results/scores.json. These are the same 2,000-resample bootstraps that
+   build_report.py and compare.py run, with CPython's Mersenne Twister and the
+   same seeds ported across, so the numbers come out identical to the ones in
+   the files instead of merely close. */
 (function (global) {
   "use strict";
 
@@ -89,5 +89,77 @@
     return [values[Math.floor(0.025 * iters)], values[Math.floor(0.975 * iters)]];
   }
 
-  global.bench = { werOf: werOf, interval: interval };
+  // Character error rate: character edits over reference characters, summed
+  // over lines, on the consonant skeleton score.py records per line.
+  function cerOf(sel) {
+    var edits = 0, chars = 0;
+    for (var i = 0; i < sel.length; i++) { edits += sel[i].cer_edits; chars += sel[i].cer_chars; }
+    return 100 * edits / Math.max(chars, 1);
+  }
+
+  function cerInterval(sel, iters) {
+    iters = iters || 2000;
+    var rnd = Twister([7]);
+    var values = new Array(iters);
+    var sample = new Array(sel.length);
+    for (var i = 0; i < iters; i++) {
+      for (var j = 0; j < sel.length; j++) sample[j] = sel[rnd.randbelow(sel.length)];
+      values[i] = cerOf(sample);
+    }
+    values.sort(function (a, b) { return a - b; });
+    return [values[Math.floor(0.025 * iters)], values[Math.floor(0.975 * iters)]];
+  }
+
+  // Paired comparison of two models run on the same lines. One resample of the
+  // lines is scored for both models and the difference is taken inside the
+  // resample, so the line-to-line noise that is common to both cancels. The
+  // permutation pass swaps the two models' line scores at random, which is what
+  // the world looks like if the two are the same model.
+  function paired(a, b, iters) {
+    iters = iters || 2000;
+    var n = a.length, i, j;
+    var ea = 0, na = 0, eb = 0, nb = 0;
+    for (i = 0; i < n; i++) {
+      ea += a[i].edits; na += a[i].ref_words;
+      eb += b[i].edits; nb += b[i].ref_words;
+    }
+    var obs = 100 * ea / Math.max(na, 1) - 100 * eb / Math.max(nb, 1);
+
+    var rnd = Twister([7]);
+    var diffs = new Array(iters);
+    for (i = 0; i < iters; i++) {
+      var ea2 = 0, na2 = 0, eb2 = 0, nb2 = 0, k;
+      for (j = 0; j < n; j++) {
+        k = rnd.randbelow(n);
+        ea2 += a[k].edits; na2 += a[k].ref_words;
+        eb2 += b[k].edits; nb2 += b[k].ref_words;
+      }
+      diffs[i] = 100 * ea2 / Math.max(na2, 1) - 100 * eb2 / Math.max(nb2, 1);
+    }
+    diffs.sort(function (x, y) { return x - y; });
+
+    var rnd2 = Twister([11]);
+    var count = 0;
+    for (i = 0; i < iters; i++) {
+      var ea3 = 0, na3 = 0, eb3 = 0, nb3 = 0, x, y;
+      for (j = 0; j < n; j++) {
+        x = a[j]; y = b[j];
+        if (rnd2.randbelow(2)) { x = b[j]; y = a[j]; }
+        ea3 += x.edits; na3 += x.ref_words;
+        eb3 += y.edits; nb3 += y.ref_words;
+      }
+      var d = 100 * ea3 / Math.max(na3, 1) - 100 * eb3 / Math.max(nb3, 1);
+      if (Math.abs(d) >= Math.abs(obs)) count++;
+    }
+
+    return {
+      diff: obs,
+      lo: diffs[Math.floor(0.025 * iters)],
+      hi: diffs[Math.floor(0.975 * iters)],
+      p: (count + 1) / (iters + 1)
+    };
+  }
+
+  global.bench = { werOf: werOf, interval: interval, cerOf: cerOf,
+                   cerInterval: cerInterval, paired: paired };
 })(window);
