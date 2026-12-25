@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The corpus: 150 Hindi lines through three Sarvam TTS models</title>
+<meta name="description" content="Every line that went into the Sarvam Hindi TTS test, with the transcript each of the three models produced and the words that changed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Tiro+Devanagari+Hindi:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap corpus">
+
+  <p class="kicker">Sarvam Hindi text to speech</p>
+
+  <h1>The corpus</h1>
+
+  <p class="lede">Every line that went in, and the three transcripts that came back. A mark shows where a
+  transcript differs from the line word for word. Script and number formats differ too, which is why the
+  score normalises them first.</p>
+
+  <nav class="filter" id="filter" aria-label="Filter by category"></nav>
+
+  <ol class="lines" id="lines"></ol>
+
+  <footer>
+    <p><a href="index.html">The measured page</a></p>
+  </footer>
+
+</main>
+<script src="words.js"></script>
+<script src="corpus.js"></script>
+</body>
+</html>

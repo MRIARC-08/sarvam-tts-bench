@@ -64,6 +64,11 @@
 
   var COST = "65.21";
 
+  // The line walked through in "How this was tested". One of the 40 that came
+  // back different, and the clearest kind: nothing was lost, the transcriber
+  // wrote a spoken number as a digit.
+  var EXAMPLE = "date12";
+
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -146,12 +151,12 @@
     body.appendChild(meta);
     body.appendChild(bar);
 
-    if (marks) {
+    if (marks && marks.text) {
       body.appendChild(el("p", "label", "Heard"));
+      var heard = el("p", "heard", withMarks(marks.text, marks.tokens));
+      heard.setAttribute("lang", "hi");
+      body.appendChild(heard);
     }
-    var heard = el("p", "heard", withMarks(marks ? marks.text : "", marks ? marks.tokens : null));
-    heard.setAttribute("lang", "hi");
-    body.appendChild(heard);
     if (remark) body.appendChild(el("p", "remark", esc(remark)));
 
     clip.appendChild(button);
@@ -218,6 +223,45 @@
       article.appendChild(el("p", "note", esc(failure.note)));
       host.appendChild(article);
     });
+  }
+
+  function renderHow(byKey, rows, summary) {
+    var row = byKey[EXAMPLE + "|latest"];
+    var sent = document.getElementById("howSent");
+    var heard = document.getElementById("howHeard");
+    var marked = document.getElementById("howMarked");
+    var note = document.getElementById("howNote");
+    var clip = document.getElementById("howClip");
+    var counts = document.getElementById("howCounts");
+    if (!row || !sent || !clip) return;
+
+    sent.textContent = row.ref;
+    heard.textContent = row.hyp;
+    clip.appendChild(buildClip(EXAMPLE, "latest", null, null));
+
+    var diff = window.words.changed(row.ref, row.hyp);
+    var sentWords = diff.refChanged.map(function (i) { return diff.ref[i]; });
+    var heardWords = diff.hypChanged.map(function (i) { return diff.hyp[i]; });
+    function all(list) { return list.map(function (_, i) { return i; }); }
+    marked.innerHTML = window.words.mark(sentWords, all(sentWords)) + " heard as " +
+      window.words.mark(heardWords, all(heardWords));
+
+    var scored = Math.round(row.wer * 100);
+    var literal = Math.round(row.wer_strict * 100);
+    note.textContent = sentWords.length === 1 && heardWords.length === 1
+      ? "The line says " + sentWords[0] + ", the transcript says " + heardWords[0] +
+        ": the same clock time in a different notation. The scored run counts the two as one " +
+        "word, so this line scores " + scored + "%. Counted literally, any difference at all, " +
+        "it costs " + literal + "%."
+      : "Marked where the transcript departs from the line. This line scores " + scored +
+        "% on the normalised run, and " + literal + "% counting any difference at all.";
+
+    if (counts) {
+      var lines = rows.filter(function (r) { return r.model === "latest"; }).length;
+      var models = Object.keys(summary.models).length;
+      counts.textContent = lines + " lines \u00b7 " + models + " models \u00b7 " +
+        rows.length + " clips \u00b7 " + rows.length + " transcripts \u00b7 scored word by word";
+    }
   }
 
   function renderScores(rows, host) {
@@ -317,6 +361,7 @@
     fill("cost", COST);
 
     renderFailures(byKey, document.getElementById("fails"));
+    renderHow(byKey, rows, summary);
     renderScores(rows, document.getElementById("scoreRows"));
     renderTags(tags, acoustics, document.getElementById("tagRows"));
     followScroll();

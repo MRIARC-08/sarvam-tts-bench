@@ -24,12 +24,41 @@
 
   <nav class="toc" aria-label="Sections">
     <ol>
-      <li><a href="#failures" aria-current="location"><span class="toc-num">01</span>Four failures</a></li>
-      <li><a href="#scores"><span class="toc-num">02</span>The scores</a></li>
-      <li><a href="#tags"><span class="toc-num">03</span>Tags</a></li>
-      <li><a href="#fix"><span class="toc-num">04</span>What we would fix first</a></li>
+      <li><a href="#how" aria-current="location"><span class="toc-num">01</span>How this was tested</a></li>
+      <li><a href="#failures"><span class="toc-num">02</span>Four failures</a></li>
+      <li><a href="#scores"><span class="toc-num">03</span>The scores</a></li>
+      <li><a href="#tags"><span class="toc-num">04</span>Tags</a></li>
+      <li><a href="#fix"><span class="toc-num">05</span>What we would fix first</a></li>
     </ol>
   </nav>
+
+  <section id="how">
+    <h2>How this was tested</h2>
+    <ol class="steps">
+      <li>
+        <p class="step-head"><span class="step-num">01</span>What was sent</p>
+        <p class="asked" id="howSent" lang="hi"></p>
+      </li>
+      <li>
+        <p class="step-head"><span class="step-num">02</span>The audio</p>
+        <div id="howClip"></div>
+      </li>
+      <li>
+        <p class="step-head"><span class="step-num">03</span>What the transcriber returned</p>
+        <p class="heard" id="howHeard" lang="hi"></p>
+      </li>
+      <li>
+        <p class="step-head"><span class="step-num">04</span>What got marked</p>
+        <p class="marked" id="howMarked" lang="hi"></p>
+        <p class="step-note" id="howNote"></p>
+      </li>
+    </ol>
+    <p class="counts" id="howCounts"></p>
+    <p class="constant">One voice per model, one language, one transcriber, identical settings across
+    all three runs.</p>
+    <p class="constant">The input text was never rewritten, so any difference in a transcript came
+    from the voice.</p>
+  </section>
 
   <section id="failures">
     <h2>Four failures</h2>
@@ -96,6 +125,7 @@
     provider's billing page. Every clip, transcript and request is in the
     <a href="https://github.com/MRiARC/sarvam-tts-bench">repository</a>, and the long version is
     <a href="https://github.com/MRiARC/sarvam-tts-bench/blob/main/REPORT.md">REPORT.md</a>.</p>
+    <p class="more"><a href="corpus.html">The corpus</a></p>
   </section>
 
   <footer>
@@ -104,6 +134,7 @@
 
 </main>
 <script src="boot.js"></script>
+<script src="words.js"></script>
 <script src="page.js"></script>
 </body>
 </html>
