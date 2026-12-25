@@ -30,33 +30,41 @@
   var FAILURES = [
     {
       id: "date16",
+      group: "Every time",
       category: "dates and times",
       asked: ["22:40"],
       heard: ["10:40"],
+      signature: { has: "10:40" },
       note: "The line says the flight leaves at 22:40. A listener hears 10:40.",
       second: null
     },
     {
-      id: "numb26",
-      category: "numbers and currency",
-      asked: ["ब्याज"],
-      heard: ["बायस"],
-      note: "One word, wrong meaning, in a line about a bank rate.",
-      second: { model: "flash", remark: "kept the word" }
-    },
-    {
       id: "date01",
+      group: "Every time",
       category: "dates and times",
       asked: ["बजे"],
       heard: [],
+      signature: { lacks: "बजे" },
       note: "बजे was dropped, so the clock reading lost its o'clock. The line still parses.",
       second: null
     },
     {
+      id: "numb26",
+      group: "Sometimes",
+      category: "numbers and currency",
+      asked: ["ब्याज"],
+      heard: ["बायस"],
+      signature: { has: "बायस" },
+      note: "One word, wrong meaning, in a line about a bank rate.",
+      second: { model: "flash", remark: "kept the word" }
+    },
+    {
       id: "engl18",
+      group: "Sometimes",
       category: "english in hindi",
       asked: ["App", "का"],
       heard: ["आपका"],
+      signature: { has: "आपका" },
       note: "The opening words went missing and the line still reads cleanly, which is what makes this kind of loss easy to miss.",
       second: { model: "flash", remark: "kept them, as ऐप का" }
     }
@@ -106,6 +114,34 @@
       }).catch(attempt);
     }
     return attempt();
+  }
+
+  function loadText(file) {
+    var i = 0;
+    function attempt() {
+      if (i >= DATA.length) return Promise.reject(new Error(file));
+      var url = DATA[i++] + file;
+      return fetch(url, { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      }).catch(attempt);
+    }
+    return attempt();
+  }
+
+  function parseLines(text) {
+    return text.split(/\r?\n/).filter(function (line) {
+      return line.trim();
+    }).map(function (line) {
+      return JSON.parse(line);
+    });
+  }
+
+  function matches(signature, transcript) {
+    if (!signature) return false;
+    if (signature.has) return transcript.indexOf(signature.has) !== -1;
+    if (signature.lacks) return transcript.indexOf(signature.lacks) === -1;
+    return false;
   }
 
   function el(tag, className, html) {
@@ -196,14 +232,34 @@
     return clip;
   }
 
-  function renderFailures(byKey, host) {
+  function renderFailures(byKey, repeats, host) {
+    var takes = {};
+    repeats.forEach(function (take) {
+      if (!takes[take.line_id]) takes[take.line_id] = [];
+      takes[take.line_id].push(take);
+    });
+
+    var group = null;
     FAILURES.forEach(function (failure, index) {
       var row = byKey[failure.id + "|latest"];
       if (!row) return;
+
+      if (failure.group !== group) {
+        group = failure.group;
+        host.appendChild(el("h3", "group", esc(group)));
+      }
+
       var article = el("article", "fail");
-      var head = el("h3", "fail-head");
+      var head = el("h4", "fail-head");
       head.appendChild(el("span", "num", ("0" + (index + 1)).slice(-2)));
       head.appendChild(el("span", "cat", esc(failure.category)));
+      var list = takes[failure.id] || [];
+      if (list.length) {
+        var hits = list.filter(function (take) {
+          return matches(failure.signature, take.transcript || "");
+        }).length;
+        head.appendChild(el("span", "fail-count", "\u00b7 " + hits + " of " + list.length));
+      }
       article.appendChild(head);
 
       article.appendChild(el("p", "label", "Asked"));
@@ -261,6 +317,56 @@
       var models = Object.keys(summary.models).length;
       counts.textContent = lines + " lines \u00b7 " + models + " models \u00b7 " +
         rows.length + " clips \u00b7 " + rows.length + " transcripts \u00b7 scored word by word";
+    }
+  }
+
+  function fillNotes(repeats) {
+    var audio = document.getElementById("audioNote");
+    var note = document.getElementById("repeatNote");
+    if (!repeats.length) return;
+
+    var by = {};
+    repeats.forEach(function (take) {
+      if (!by[take.line_id]) by[take.line_id] = [];
+      by[take.line_id].push(take);
+    });
+    var ids = Object.keys(by);
+
+    if (audio) {
+      var allDistinct = ids.every(function (id) {
+        var seen = {};
+        by[id].forEach(function (take) { seen[take.sha256] = true; });
+        return by[id].length === 10 && Object.keys(seen).length === 10;
+      });
+      audio.textContent = allDistinct
+        ? "Identical input never came back as identical audio: ten takes of the same line gave ten " +
+          "different files, none of them the same bytes. The voice is stochastic at the audio level " +
+          "and stable in its words, so determinism here is judged on the transcript, not the bytes."
+        : "Identical input did not come back as identical audio: the same line rendered more than " +
+          "once gave a different file each time. The voice is stochastic at the audio level and " +
+          "stable in its words, so determinism here is judged on the transcript, not the bytes.";
+    }
+
+    if (note) {
+      var controls = ids.filter(function (id) { return by[id][0].role === "control"; });
+      var clean = controls.length > 0 && controls.every(function (id) {
+        var counts = {};
+        by[id].forEach(function (take) {
+          var text = take.transcript || "";
+          counts[text] = (counts[text] || 0) + 1;
+        });
+        var top = Math.max.apply(null, Object.keys(counts).map(function (key) { return counts[key]; }));
+        return top === by[id].length;
+      });
+
+      note.textContent = "Counts are read from results/repeats.jsonl: a take counts as reproduced " +
+        "when its transcript carries the same signature, not when it sounds the same by ear.";
+      if (clean && controls.length === 2 && by[controls[0]].length === 10) {
+        note.textContent += " The two control lines came back clean in all ten takes, one " +
+          "transcript each.";
+      } else if (clean) {
+        note.textContent += " The control lines came back clean in every take, one transcript each.";
+      }
     }
   }
 
@@ -329,13 +435,16 @@
     for (var i = 0; i < nodes.length; i++) nodes[i].textContent = value;
   }
 
+  var repeats = loadText("repeats.jsonl").then(parseLines).catch(function () { return []; });
+
   Promise.all([
     load("scores.json"),
     load("tags_scores.json"),
     load("acoustics.json"),
-    load("summary.json")
+    load("summary.json"),
+    repeats
   ]).then(function (all) {
-    var rows = all[0], tags = all[1], acoustics = all[2], summary = all[3];
+    var rows = all[0], tags = all[1], acoustics = all[2], summary = all[3], takes = all[4];
 
     var byKey = {};
     rows.forEach(function (r) { byKey[r.line_id + "|" + r.model] = r; });
@@ -360,7 +469,8 @@
     fill("words", summary.models.latest.words.toLocaleString("en-US"));
     fill("cost", COST);
 
-    renderFailures(byKey, document.getElementById("fails"));
+    renderFailures(byKey, takes, document.getElementById("fails"));
+    fillNotes(takes);
     renderHow(byKey, rows, summary);
     renderScores(rows, document.getElementById("scoreRows"));
     renderTags(tags, acoustics, document.getElementById("tagRows"));
