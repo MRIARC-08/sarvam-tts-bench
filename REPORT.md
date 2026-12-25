@@ -16,7 +16,15 @@ This report also answers a question the models' own documentation raises but doe
 
 ![Indus billing page at the end of the run, showing 1,034.79 credits left](docs/proof-billing.png)
 
-The screenshot above is the provider's own billing page, taken at the end of the run: `docs/proof-billing.png`.
+The provider's billing page, taken at the end of the run: `docs/proof-billing.png`.
+
+![Indus profile page signed in as chauhanadarshrtp29@gmail.com, with 1,034 credits left in the sidebar](docs/proof-account.png)
+
+The account that balance belongs to: name Adarsh Chauhan, email chauhanadarshrtp29@gmail.com, with the credit balance in the sidebar (`docs/proof-account.png`). The two screenshots together tie the balance to the account.
+
+![Indus usage page for the run's date range, showing a total org spend of 65.21 rupees](docs/proof-usage.png)
+
+The provider's usage page for the run's date range totals Rs 65.21 (`docs/proof-usage.png`): 25.3K characters of text to speech and 35.6 minutes of speech to text. That is the same figure as the balance drop, which is what it should be if nothing else ran on the account.
 
 
 ## How the score is computed, and why three numbers

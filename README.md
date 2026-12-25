@@ -73,7 +73,7 @@ No line came back with a wrong price, a wrong name, or a sentence that means som
 
 ## Cost
 
-The whole run, including probes and the tag experiment, cost **Rs 65.21**, checked against the provider's billing page: the balance fell from 1,100.00 to 1,034.79. The screenshot is in [`docs/proof-billing.png`](docs/proof-billing.png). The ledger in `results/ledger.jsonl` computes Rs 72.69 instead; the difference is explained in [REPORT.md](REPORT.md).
+The whole run, including probes and the tag experiment, cost **Rs 65.21**, checked against the provider's own pages: the balance fell from 1,100.00 to 1,034.79, and the usage page totals Rs 65.21 for the same period. Three screenshots back it up: the [billing page](docs/proof-billing.png), the [account it belongs to](docs/proof-account.png) (chauhanadarshrtp29@gmail.com, with the balance in the sidebar), and the [usage total](docs/proof-usage.png). The first two together tie the balance to that account. The ledger in `results/ledger.jsonl` computes Rs 72.69 instead; the difference is explained in [REPORT.md](REPORT.md).
 
 ## Reproduce it
 
@@ -101,7 +101,7 @@ Everything below is in this repo, not summarised elsewhere.
 | `results/acoustics.json` | length, median pitch, pitch spread and loudness per clip |
 | `results/ledger.jsonl` | every request with model, characters or seconds, HTTP status and cost |
 | `results/summary.json` | the headline table |
-| `docs/proof-billing.png` | the billing page behind the cost figure |
+| `docs/proof-billing.png`, `docs/proof-account.png`, `docs/proof-usage.png` | the billing page, the account it belongs to, and the usage total behind the cost figure |
 | `textnorm.py`, `score.py` | the normalisation and the four metrics, so the scoring can be checked |
 | `REPORT.md` | the long version: every category, every tag, the limits |
 
