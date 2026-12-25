@@ -10,7 +10,7 @@
   "applied, remapped with a warning": 6,
   "unclear": 1
  },
- "spend_inr_sweep": 62.18,
+ "spend_inr_sweep": 62.15,
  "requests": {
   "tts": 897,
   "stt": 668
@@ -27,5 +27,9 @@
   "other syntax": 6
  },
  "model": "bulbul:v4-pro",
- "temperature": 0.6
+ "temperature": 0.6,
+ "requests_sweep": {
+  "tts": 409,
+  "stt": 186
+ }
 }
