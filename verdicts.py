@@ -113,7 +113,8 @@ def main():
         if r["warnings"]:
             ev.append("; ".join(r["warnings"])[:110])
         ev.append(", ".join(r["audio"]))
-        md.append("| `%s` | %s | %s | %s |" % (r["tag"], r["group"], r["verdict"], "; ".join(ev)))
+        name = r["tag"].replace("<", "&lt;").replace(">", "&gt;")
+        md.append("| `%s` | %s | %s | %s |" % (name, r["group"], r["verdict"], "; ".join(ev)))
     open("results/tagsweep/verdicts.md", "w", encoding="utf-8").write("\n".join(md) + "\n")
     print(counts)
     for v in sorted(counts):
