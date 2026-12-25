@@ -1,0 +1,70 @@
+{
+ "models": {
+  "v3": {
+   "lines": 150,
+   "words": 1517,
+   "wer": 4.28,
+   "wer_strict": 12.77,
+   "phonetic_cer": 3.3,
+   "wer_literal": 10.48
+  },
+  "flash": {
+   "lines": 150,
+   "words": 1517,
+   "wer": 3.76,
+   "wer_strict": 11.97,
+   "phonetic_cer": 3.29,
+   "wer_literal": 9.69
+  },
+  "latest": {
+   "lines": 150,
+   "words": 1517,
+   "wer": 3.89,
+   "wer_strict": 12.17,
+   "phonetic_cer": 3.31,
+   "wer_literal": 9.89
+  }
+ },
+ "categories": {
+  "compounds": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dates_times": [
+   8.4,
+   7.6,
+   8.9
+  ],
+  "english_in_hindi": [
+   14.5,
+   12.8,
+   12.8
+  ],
+  "hesitation_punctuation": [
+   2.1,
+   2.1,
+   2.1
+  ],
+  "hinglish_casual": [
+   1.6,
+   0.5,
+   0.0
+  ],
+  "long_sentences": [
+   0.0,
+   0.4,
+   0.4
+  ],
+  "names_places": [
+   0.6,
+   0.0,
+   0.0
+  ],
+  "numbers_currency": [
+   2.7,
+   2.7,
+   2.7
+  ]
+ }
+}

@@ -1,0 +1,902 @@
+[
+ {
+  "id": "numb01",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "इसकी कीमत दो हज़ार तीन सौ पचास रुपये है।"
+ },
+ {
+  "id": "numb02",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "आपके खाते में ₹12,45,678.50 जमा हो गए हैं।"
+ },
+ {
+  "id": "numb03",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "ब्याज दर 8.75 प्रतिशत से बढ़कर 9.25 प्रतिशत हो गई है।"
+ },
+ {
+  "id": "numb04",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "कुल बिल ₹1,234.56 है, जिसमें 18% GST शामिल है।"
+ },
+ {
+  "id": "numb05",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "तीन करोड़ बीस लाख लोगों ने यह वीडियो देखा।"
+ },
+ {
+  "id": "numb06",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "आपका ऑर्डर नंबर 4 5 7 8 9 2 है।"
+ },
+ {
+  "id": "numb07",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "मुझे 250 ग्राम आटा और 1.5 किलो चीनी चाहिए।"
+ },
+ {
+  "id": "numb08",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "कंपनी का मुनाफ़ा पिछले साल से 12.4% कम हुआ।"
+ },
+ {
+  "id": "date01",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "मीटिंग 3 नवंबर को सुबह 10:30 बजे शुरू होगी।"
+ },
+ {
+  "id": "date02",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "आपकी ट्रेन 15/12/2026 को शाम 6:45 पर निकलेगी।"
+ },
+ {
+  "id": "date03",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "अगले महीने की पहली तारीख से नया नियम लागू होगा।"
+ },
+ {
+  "id": "date04",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "मैं सोमवार से शुक्रवार तक दफ़्तर में रहता हूँ।"
+ },
+ {
+  "id": "date05",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "परीक्षा 26 जनवरी 2027 को सुबह नौ बजे से दोपहर बारह बजे तक है।"
+ },
+ {
+  "id": "date06",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "पिछले हफ़्ते मैंने 14 घंटे 20 मिनट की नींद ली।"
+ },
+ {
+  "id": "engl01",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "आपका order confirm हो गया है और delivery कल शाम तक पहुँच जाएगी।"
+ },
+ {
+  "id": "engl02",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "Please अपना OTP दोबारा भेजिए, मुझे नहीं मिला।"
+ },
+ {
+  "id": "engl03",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "मीटिंग में हमने roadmap और budget discuss किया।"
+ },
+ {
+  "id": "engl04",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "मेरा phone update करना है, charger नहीं मिल रहा।"
+ },
+ {
+  "id": "engl05",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "यह project deadline से पहले complete हो जाएगा।"
+ },
+ {
+  "id": "engl06",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "उन्होंने मुझे email भेजा था लेकिन attachment खुला नहीं।"
+ },
+ {
+  "id": "engl07",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "Wi-Fi password बदल गया है, नया password मैंने share कर दिया।"
+ },
+ {
+  "id": "engl08",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "आपका account temporarily locked है, KYC पूरा कीजिए।"
+ },
+ {
+  "id": "name01",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "मेरा नाम अदर्श चौहान है और मैं सोनीपत से हूँ।"
+ },
+ {
+  "id": "name02",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "टिकट वाराणसी से पटना तक का है।"
+ },
+ {
+  "id": "name03",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "डॉक्टर श्रीनिवासन ने मुझे दवा बदलने को कहा।"
+ },
+ {
+  "id": "name04",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "कंपनी का मुख्यालय बेंगलुरु के व्हाइटफ़ील्ड में है।"
+ },
+ {
+  "id": "name05",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "उनके गुरु का नाम पंडित हरिप्रसाद शर्मा था।"
+ },
+ {
+  "id": "name06",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "मुझे गुरुग्राम के सेक्टर पचास में एक फ्लैट चाहिए।"
+ },
+ {
+  "id": "comp01",
+  "category": "compounds",
+  "language_code": "hi-IN",
+  "text": "उन्होंने अंतरराष्ट्रीय सहयोग समझौते पर हस्ताक्षर किए।"
+ },
+ {
+  "id": "comp02",
+  "category": "compounds",
+  "language_code": "hi-IN",
+  "text": "यह प्रशासनिक पुनर्गठन का सबसे कठिन हिस्सा है।"
+ },
+ {
+  "id": "comp03",
+  "category": "compounds",
+  "language_code": "hi-IN",
+  "text": "स्वतंत्रता संग्राम के दौरान यहाँ बड़ी घटना हुई थी।"
+ },
+ {
+  "id": "comp04",
+  "category": "compounds",
+  "language_code": "hi-IN",
+  "text": "कृषि उत्पादकता बढ़ाने के लिए नई योजना शुरू हुई।"
+ },
+ {
+  "id": "comp05",
+  "category": "compounds",
+  "language_code": "hi-IN",
+  "text": "उनका व्यवहार अत्यंत सौहार्दपूर्ण और अनुशासित था।"
+ },
+ {
+  "id": "hing01",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "अरे यार, कल की पार्टी में मज़ा आ गया, तू क्यों नहीं आया?"
+ },
+ {
+  "id": "hing02",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "मुझे लगता है ये सीनियर बहुत ज़्यादा पढ़ा रहे हैं, कुछ समझ नहीं आ रहा।"
+ },
+ {
+  "id": "hing03",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "भाई, इतना ट्रैफ़िक था कि मैं एक घंटे लेट हो गया।"
+ },
+ {
+  "id": "hing04",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "आज का खाना बहुत बढ़िया था, रेसिपी भेज दे।"
+ },
+ {
+  "id": "hing05",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "यार वो मैच में आख़िरी ओवर में क्या हुआ, मैंने देखा ही नहीं।"
+ },
+ {
+  "id": "hing06",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "बस थोड़ा सा रास्ता बाकी है, दस मिनट में पहुँच जाऊँगा।"
+ },
+ {
+  "id": "hing07",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "उसने कहा था कि वो आएगा, पर फिर भी नहीं आया।"
+ },
+ {
+  "id": "hing08",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "इस फ़िल्म की कहानी अच्छी थी लेकिन अंत बहुत जल्दी कर दिया।"
+ },
+ {
+  "id": "long01",
+  "category": "long_sentences",
+  "language_code": "hi-IN",
+  "text": "अगर आपको इस योजना का लाभ लेना है तो आपको अपने आधार कार्ड, बैंक पासबुक की प्रति और निवास प्रमाण पत्र के साथ नज़दीकी कार्यालय में तीस दिसंबर से पहले जाना होगा।"
+ },
+ {
+  "id": "long02",
+  "category": "long_sentences",
+  "language_code": "hi-IN",
+  "text": "कंपनी ने बताया कि पिछली तिमाही में बिक्री बढ़ी है, लेकिन लागत भी इतनी तेज़ी से बढ़ी कि शुद्ध मुनाफ़ा लगभग वही रहा।"
+ },
+ {
+  "id": "long03",
+  "category": "long_sentences",
+  "language_code": "hi-IN",
+  "text": "उसने धीरे से दरवाज़ा खोला, अंदर झाँका, और जब उसे कुछ नहीं दिखा तो उसने सोचा कि शायद सब सो गए हैं।"
+ },
+ {
+  "id": "long04",
+  "category": "long_sentences",
+  "language_code": "hi-IN",
+  "text": "हमें यह सुनिश्चित करना है कि हर छात्र को इंटरनेट की सुविधा मिले, चाहे वह शहर में रहता हो या गाँव में।"
+ },
+ {
+  "id": "long05",
+  "category": "long_sentences",
+  "language_code": "hi-IN",
+  "text": "इस रिपोर्ट में बताया गया है कि 2026 में छोटे कारोबारों ने डिजिटल भुगतान को तेज़ी से अपनाया और उनकी आय में औसतन 18 प्रतिशत की वृद्धि हुई।"
+ },
+ {
+  "id": "hesi01",
+  "category": "hesitation_punctuation",
+  "language_code": "hi-IN",
+  "text": "मैं... मैं यह नहीं कह रहा कि वो गलत था, बस... समझ नहीं आया।"
+ },
+ {
+  "id": "hesi02",
+  "category": "hesitation_punctuation",
+  "language_code": "hi-IN",
+  "text": "क्या आप मेरी मदद कर सकते हैं? प्लीज़?"
+ },
+ {
+  "id": "hesi03",
+  "category": "hesitation_punctuation",
+  "language_code": "hi-IN",
+  "text": "नहीं, नहीं, ऐसा नहीं है, मैंने कुछ नहीं कहा था।"
+ },
+ {
+  "id": "hesi04",
+  "category": "hesitation_punctuation",
+  "language_code": "hi-IN",
+  "text": "ठीक है, चलिए शुरू करते हैं।"
+ },
+ {
+  "id": "numb09",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "एक हज़ार नौ सौ निन्यानवे रुपये का बिल बन गया है।"
+ },
+ {
+  "id": "numb10",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "आपको 5,000 अंक दिए जाएंगे और 2,500 अंक काटे जाएंगे।"
+ },
+ {
+  "id": "numb11",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "शेयर बाज़ार आज 450 अंक गिरकर 72,318 पर बंद हुआ।"
+ },
+ {
+  "id": "numb12",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "मेरा मासिक किराया 18,500 रुपये है और बिजली का बिल अलग है।"
+ },
+ {
+  "id": "numb13",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "कुल 1,20,000 रुपये की लागत आएगी, जिसमें मज़दूरी शामिल नहीं है।"
+ },
+ {
+  "id": "numb14",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "योजना के तहत 2.5 लाख रुपये तक का ऋण मिलेगा।"
+ },
+ {
+  "id": "numb15",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "आपका बैलेंस ₹-245.75 है, कृपया भुगतान करें।"
+ },
+ {
+  "id": "numb16",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "टिकट का दाम 1,250 रुपये प्रति व्यक्ति है, बच्चों के लिए 700।"
+ },
+ {
+  "id": "numb17",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "ब्याज सहित कुल 84,320 रुपये वापस करने होंगे।"
+ },
+ {
+  "id": "numb18",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "कंपनी का टर्नओवर 12.4 करोड़ से बढ़कर 15.8 करोड़ हो गया।"
+ },
+ {
+  "id": "numb19",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "तीन किलो 250 ग्राम चीनी और 750 मिलीलीटर तेल ले आना।"
+ },
+ {
+  "id": "numb20",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "मुझे 99,999 रुपये का फ़ोन चाहिए, इससे ज़्यादा नहीं।"
+ },
+ {
+  "id": "numb21",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "खाते में सिर्फ़ 37 रुपये और 50 पैसे बचे हैं।"
+ },
+ {
+  "id": "numb22",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "पहली किस्त 15,000 और दूसरी 20,000 रुपये होगी।"
+ },
+ {
+  "id": "numb23",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "दुकान ने 10 प्रतिशत की छूट देकर 3,599 रुपये लिए।"
+ },
+ {
+  "id": "numb24",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "उसने कहा कि सात सौ अस्सी रुपये में हो जाएगा।"
+ },
+ {
+  "id": "numb25",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "पूरे साल का खर्च लगभग 6,45,000 रुपये रहा।"
+ },
+ {
+  "id": "numb26",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "ब्याज दर 0.5 प्रतिशत बढ़ा दी गई है।"
+ },
+ {
+  "id": "numb27",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "आपके 12,000 अंक जोड़कर कुल 1,08,450 अंक हो गए।"
+ },
+ {
+  "id": "numb28",
+  "category": "numbers_currency",
+  "language_code": "hi-IN",
+  "text": "एक दिन का काम 1,100 रुपये में तय हुआ था।"
+ },
+ {
+  "id": "date07",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "बैठक 14 फ़रवरी 2027, दोपहर 2 बजे से 3:30 बजे तक रखी गई है।"
+ },
+ {
+  "id": "date08",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "बिल की आख़िरी तारीख 05-01-2027 है।"
+ },
+ {
+  "id": "date09",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "ट्रेन सुबह 4:55 पर निकलती है, इसलिए 4:15 तक स्टेशन पहुँच जाना।"
+ },
+ {
+  "id": "date10",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "परीक्षा का परिणाम अगले महीने की 12 तारीख को घोषित होगा।"
+ },
+ {
+  "id": "date11",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "मैं 2023 से इस शहर में रह रहा हूँ।"
+ },
+ {
+  "id": "date12",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "शादी 19 दिसंबर की शाम सात बजे से शुरू होगी।"
+ },
+ {
+  "id": "date13",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "दुकान रविवार को सुबह 11 से रात 9 बजे तक खुली रहती है।"
+ },
+ {
+  "id": "date14",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "आपकी अपॉइंटमेंट 30 नवंबर, सुबह 9:15 बजे है।"
+ },
+ {
+  "id": "date15",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "पिछले तीन महीनों में बिक्री 18 प्रतिशत बढ़ी।"
+ },
+ {
+  "id": "date16",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "फ़्लाइट 22:40 पर उड़ान भरेगी और 01:20 पर पहुँचेगी।"
+ },
+ {
+  "id": "date17",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "उनका जन्म 3 मार्च 1998 को हुआ था।"
+ },
+ {
+  "id": "date18",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "इस महीने की 1 और 15 तारीख को छुट्टी रहेगी।"
+ },
+ {
+  "id": "date19",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "समय सुबह साढ़े दस बजे से दोपहर एक बजे तक है।"
+ },
+ {
+  "id": "date20",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "यह योजना 31 मार्च तक लागू रहेगी।"
+ },
+ {
+  "id": "date21",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "मीटिंग 45 मिनट चली और 6:15 पर ख़त्म हुई।"
+ },
+ {
+  "id": "date22",
+  "category": "dates_times",
+  "language_code": "hi-IN",
+  "text": "अगले साल 15 अगस्त को कार्यक्रम होगा।"
+ },
+ {
+  "id": "engl09",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "आपका invoice download नहीं हो रहा, link फिर से भेज दीजिए।"
+ },
+ {
+  "id": "engl10",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "Team को Monday तक report submit करनी है।"
+ },
+ {
+  "id": "engl11",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "मेरा laptop बहुत slow चल रहा है, RAM upgrade करवानी है।"
+ },
+ {
+  "id": "engl12",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "उन्होंने interview में JavaScript और SQL के सवाल पूछे।"
+ },
+ {
+  "id": "engl13",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "Payment gateway ने transaction decline कर दिया।"
+ },
+ {
+  "id": "engl14",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "कृपया अपना KYC document upload कर दीजिए।"
+ },
+ {
+  "id": "engl15",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "Server पर traffic बढ़ने से website down हो गई।"
+ },
+ {
+  "id": "engl16",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "मुझे courier की tracking ID चाहिए।"
+ },
+ {
+  "id": "engl17",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "आपका subscription 30 दिनों में expire हो जाएगा।"
+ },
+ {
+  "id": "engl18",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "App का latest version install कर लीजिए।"
+ },
+ {
+  "id": "engl19",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "उसने WhatsApp पर location share की थी।"
+ },
+ {
+  "id": "engl20",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "हमें weekend में bug fix करना पड़ेगा।"
+ },
+ {
+  "id": "engl21",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "Customer care का number busy आ रहा है।"
+ },
+ {
+  "id": "engl22",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "Invoice में GST number गलत print हुआ है।"
+ },
+ {
+  "id": "engl23",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "मीटिंग का agenda email में भेज दिया गया है।"
+ },
+ {
+  "id": "engl24",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "Laptop charge पर लगा है, battery पूरी होते ही निकाल लेना।"
+ },
+ {
+  "id": "engl25",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "इस course में Python और data science सिखाया जाता है।"
+ },
+ {
+  "id": "engl26",
+  "category": "english_in_hindi",
+  "language_code": "hi-IN",
+  "text": "Delivery partner ने order 20 मिनट में पहुँचा दिया।"
+ },
+ {
+  "id": "name07",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "श्रीमती अनुराधा गुप्ता ने कार्यक्रम की अध्यक्षता की।"
+ },
+ {
+  "id": "name08",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "मुझे जयपुर के मालवीय नगर में मकान चाहिए।"
+ },
+ {
+  "id": "name09",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "डॉक्टर एस. वेंकटेशन ने ऑपरेशन के लिए सहमति दी।"
+ },
+ {
+  "id": "name10",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "उनकी बेटी का नाम मीनाक्षी सुब्रमण्यम है।"
+ },
+ {
+  "id": "name11",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "कंपनी का दफ़्तर नोएडा सेक्टर बासठ में है।"
+ },
+ {
+  "id": "name12",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "मैं कोयंबटूर से चेन्नई तक बस से जाऊँगा।"
+ },
+ {
+  "id": "name13",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "प्रोफ़ेसर हरीश त्रिपाठी ने व्याख्यान दिया।"
+ },
+ {
+  "id": "name14",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "यह मंदिर तिरुपति बालाजी के नाम से प्रसिद्ध है।"
+ },
+ {
+  "id": "name15",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "गाँव का नाम भगवानपुर है, ज़िला मुज़फ़्फ़रनगर।"
+ },
+ {
+  "id": "name16",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "एडवोकेट राकेश चंद्र मिश्रा मुक़दमा लड़ रहे हैं।"
+ },
+ {
+  "id": "name17",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "हम लुधियाना से अमृतसर तक टैक्सी से जाएंगे।"
+ },
+ {
+  "id": "name18",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "उनका भाई अहमदाबाद में नौकरी करता है।"
+ },
+ {
+  "id": "name19",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "मरीज़ का नाम शेख़ मोहम्मद रफ़ीक़ है।"
+ },
+ {
+  "id": "name20",
+  "category": "names_places",
+  "language_code": "hi-IN",
+  "text": "पंडित शिवकुमार दुबे ने विवाह की रस्म कराई।"
+ },
+ {
+  "id": "comp06",
+  "category": "compounds",
+  "language_code": "hi-IN",
+  "text": "उन्होंने आत्मविश्वास से भरा भाषण दिया।"
+ },
+ {
+  "id": "comp07",
+  "category": "compounds",
+  "language_code": "hi-IN",
+  "text": "यह निर्णय दूरगामी परिणाम देने वाला साबित हुआ।"
+ },
+ {
+  "id": "comp08",
+  "category": "compounds",
+  "language_code": "hi-IN",
+  "text": "अंतर्राष्ट्रीय व्यापार समझौते पर हस्ताक्षर हुए।"
+ },
+ {
+  "id": "comp09",
+  "category": "compounds",
+  "language_code": "hi-IN",
+  "text": "सर्वोच्च न्यायालय ने सुनवाई टाल दी।"
+ },
+ {
+  "id": "comp10",
+  "category": "compounds",
+  "language_code": "hi-IN",
+  "text": "राज्यसभा में विधेयक पारित हो गया।"
+ },
+ {
+  "id": "comp11",
+  "category": "compounds",
+  "language_code": "hi-IN",
+  "text": "किसानों को उर्वरक और बीज अनुदान दिया जाएगा।"
+ },
+ {
+  "id": "comp12",
+  "category": "compounds",
+  "language_code": "hi-IN",
+  "text": "उनकी कार्यशैली बहुत अनुशासित और स्पष्ट है।"
+ },
+ {
+  "id": "comp13",
+  "category": "compounds",
+  "language_code": "hi-IN",
+  "text": "स्वास्थ्य विभाग ने अलर्ट जारी किया।"
+ },
+ {
+  "id": "hing09",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "अरे, वो मूवी देखी? मुझे तो बोरिंग लगी।"
+ },
+ {
+  "id": "hing10",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "चल आज कुछ बाहर खा लेते हैं, बहुत दिन हो गए।"
+ },
+ {
+  "id": "hing11",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "यार मेरा फ़ोन गिर गया, स्क्रीन टूट गई।"
+ },
+ {
+  "id": "hing12",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "कल रात की बारिश ने सब उलट-पुलट कर दिया।"
+ },
+ {
+  "id": "hing13",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "उसने बोला था कि पाँच मिनट में आएगा, एक घंटा हो गया।"
+ },
+ {
+  "id": "hing14",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "मुझे ये सब समझ नहीं आता, तू ही बता दे क्या करना है।"
+ },
+ {
+  "id": "hing15",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "आज ऑफ़िस में बहुत काम था, थक गया हूँ।"
+ },
+ {
+  "id": "hing16",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "बॉस ने कहा कि प्रेज़ेंटेशन कल सुबह तक चाहिए।"
+ },
+ {
+  "id": "hing17",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "भई, इतनी गर्मी में बाहर निकलना मुश्किल है।"
+ },
+ {
+  "id": "hing18",
+  "category": "hinglish_casual",
+  "language_code": "hi-IN",
+  "text": "चल ठीक है, मैं तुझे कॉल करता हूँ बाद में।"
+ },
+ {
+  "id": "long06",
+  "category": "long_sentences",
+  "language_code": "hi-IN",
+  "text": "जब मैं स्टेशन पहुँचा तो ट्रेन जा चुकी थी, इसलिए मुझे अगली ट्रेन से जाना पड़ा और मैं दो घंटे देर से घर पहुँचा।"
+ },
+ {
+  "id": "long07",
+  "category": "long_sentences",
+  "language_code": "hi-IN",
+  "text": "कंपनी की नई नीति के अनुसार कर्मचारियों को सप्ताह में तीन दिन दफ़्तर आना होगा, बाकी दो दिन वे घर से काम कर सकेंगे।"
+ },
+ {
+  "id": "long08",
+  "category": "long_sentences",
+  "language_code": "hi-IN",
+  "text": "डॉक्टर ने कहा कि दवा नियमित लेनी है, तेल-मसाले कम करने हैं, और रोज़ सुबह आधा घंटा टहलना है।"
+ },
+ {
+  "id": "long09",
+  "category": "long_sentences",
+  "language_code": "hi-IN",
+  "text": "इस परीक्षा में भाग लेने के लिए छात्रों को 30 अप्रैल तक ऑनलाइन फ़ॉर्म भरना होगा और 500 रुपये शुल्क जमा करना होगा।"
+ },
+ {
+  "id": "long10",
+  "category": "long_sentences",
+  "language_code": "hi-IN",
+  "text": "उसने पूरी रात मेहनत की, सुबह चार बजे तक काम किया, और फिर भी समय पर रिपोर्ट जमा नहीं कर सका।"
+ },
+ {
+  "id": "long11",
+  "category": "long_sentences",
+  "language_code": "hi-IN",
+  "text": "गाँव के लोगों ने मिलकर सड़क बनवाने की मांग की, जिसके बाद प्रशासन ने तीन महीने के अंदर काम शुरू करने का भरोसा दिया।"
+ },
+ {
+  "id": "hesi05",
+  "category": "hesitation_punctuation",
+  "language_code": "hi-IN",
+  "text": "वो... वो क्या कह रहा था, मुझे याद नहीं आ रहा।"
+ },
+ {
+  "id": "hesi06",
+  "category": "hesitation_punctuation",
+  "language_code": "hi-IN",
+  "text": "हाँ, हाँ, बिल्कुल, आप चलिए, मैं आ रहा हूँ।"
+ },
+ {
+  "id": "hesi07",
+  "category": "hesitation_punctuation",
+  "language_code": "hi-IN",
+  "text": "माफ़ कीजिए, मैं समझ नहीं पाया, दोबारा बोलिए?"
+ },
+ {
+  "id": "hesi08",
+  "category": "hesitation_punctuation",
+  "language_code": "hi-IN",
+  "text": "अरे नहीं, ऐसा नहीं, बिल्कुल नहीं।"
+ },
+ {
+  "id": "hesi09",
+  "category": "hesitation_punctuation",
+  "language_code": "hi-IN",
+  "text": "तो... हम कल बात करेंगे, ठीक है?"
+ },
+ {
+  "id": "hesi10",
+  "category": "hesitation_punctuation",
+  "language_code": "hi-IN",
+  "text": "एक मिनट, एक मिनट, रुकिए ज़रा।"
+ },
+ {
+  "id": "hesi11",
+  "category": "hesitation_punctuation",
+  "language_code": "hi-IN",
+  "text": "हम्म... मुझे सोचने दीजिए।"
+ },
+ {
+  "id": "hesi12",
+  "category": "hesitation_punctuation",
+  "language_code": "hi-IN",
+  "text": "ठीक है ना, चलेगा? कोई दिक्कत तो नहीं?"
+ }
+]
