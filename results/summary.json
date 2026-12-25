@@ -4,24 +4,27 @@
    "lines": 150,
    "words": 1517,
    "wer": 4.28,
-   "wer_strict": 12.77,
-   "phonetic_cer": 3.3,
+   "wer_strict": 13.2,
+   "cer": 3.12,
+   "phonetic_cer_macro": 3.3,
    "wer_literal": 10.48
   },
   "flash": {
    "lines": 150,
    "words": 1517,
    "wer": 3.76,
-   "wer_strict": 11.97,
-   "phonetic_cer": 3.29,
+   "wer_strict": 12.42,
+   "cer": 3.06,
+   "phonetic_cer_macro": 3.29,
    "wer_literal": 9.69
   },
   "latest": {
    "lines": 150,
    "words": 1517,
    "wer": 3.89,
-   "wer_strict": 12.17,
-   "phonetic_cer": 3.31,
+   "wer_strict": 12.61,
+   "cer": 3.06,
+   "phonetic_cer_macro": 3.31,
    "wer_literal": 9.89
   }
  },

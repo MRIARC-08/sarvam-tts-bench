@@ -203,6 +203,12 @@ def strict_wer(ref, hyp):
     return edit_distance(r, h) / len(r)
 
 
+
+def normalised_text(s):
+    """The text after punctuation, tags, digits and number words are normalised,
+    but before the consonant skeleton: what a plain character rate would read."""
+    return " ".join(tokens_norm(s))
+
 def phonetic_cer(ref, hyp):
     r, h = skeleton(ref), skeleton(hyp)
     if not r:
