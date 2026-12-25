@@ -12,7 +12,7 @@ This report also answers a question the models' own documentation raises but doe
 
 - Per line per model: one text-to-speech request, one speech-to-text request (saaras:v4, transcribe mode, hi-IN). 450 corpus clips, plus probe and tag renders; 488 TTS requests and 482 STT requests in total, all logged.
 
-- Recorded spend: about Rs 73, summed from characters sent and audio seconds returned, because the TTS response carries no billing field.
+- Spend: **Rs 65.21, verified on the provider's billing page** (balance fell from 1,100.00 to 1,034.79 over the run). The ledger in `results/ledger.jsonl` computes Rs 72.69, which is 7.48 higher; Rs 0.31 of that is the four rate-limited (HTTP 429) attempts, which the ledger prices but the provider does not bill, and the rest I could not reconcile exactly, most likely the speech-to-text seconds I derive from each clip's length being longer than the audio the provider actually bills. The dashboard figure is the source of truth; the ledger is the per-request estimate.
 
 
 ## How the score is computed, and why three numbers

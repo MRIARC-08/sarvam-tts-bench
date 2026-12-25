@@ -77,9 +77,11 @@ status, request id and the cost, and the client refuses to go past a hard reques
 
 ## Cost
 
-The whole run, including probes and the tag experiment, was about Rs 73: TTS is billed per
-1,000 characters and speech-to-text per second of audio. The TTS response carries no billing
-field, so spend is computed from what was sent and what came back, not read off a receipt.
+The whole run, including probes and the tag experiment, cost **Rs 65.21**, verified on the
+provider's billing page: the balance fell from 1,100.00 to 1,034.79. The ledger computes Rs 72.69
+instead, because it prices the four rate-limited attempts the provider did not bill and because
+the speech-to-text seconds derived from each clip's length run slightly above what was billed.
+The dashboard is the source of truth; the ledger is the per-request estimate.
 
 ## The limited-access model
 

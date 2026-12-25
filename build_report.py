@@ -55,8 +55,13 @@ A("- Per line per model: one text-to-speech request, one speech-to-text request 
   "requests and %d STT requests in total, all logged.\n"
   % (len(rows), sum(1 for r in ledger if r["kind"] == "tts"), sum(1 for r in ledger if r["kind"] == "stt")))
 spend = sum(r.get("cost_inr", 0) for r in ledger)
-A("- Recorded spend: about Rs %.0f, summed from characters sent and audio seconds "
-  "returned, because the TTS response carries no billing field.\n" % spend)
+A("- Spend: **Rs 65.21, verified on the provider's billing page** (balance fell from 1,100.00 to "
+  "1,034.79 over the run). The ledger in `results/ledger.jsonl` computes Rs %.2f, which is %.2f "
+  "higher; Rs 0.31 of that is the four rate-limited (HTTP 429) attempts, which the ledger prices "
+  "but the provider does not bill, and the rest I could not reconcile exactly, most likely the "
+  "speech-to-text seconds I derive from each clip's length being longer than the audio the "
+  "provider actually bills. The dashboard figure is the source of truth; the ledger is the "
+  "per-request estimate.\n" % (spend, spend - 65.21))
 
 A("\n## How the score is computed, and why three numbers\n")
 A("A naive word error rate on this data is mostly noise. Speech-to-text writes Hindi number "
