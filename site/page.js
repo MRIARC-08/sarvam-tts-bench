@@ -257,6 +257,29 @@
     });
   }
 
+  function followScroll() {
+    var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+    if (!links.length) return;
+    var targets = links.map(function (link) {
+      return document.querySelector(link.getAttribute("href"));
+    });
+    function mark() {
+      var line = window.scrollY + window.innerHeight * 0.32;
+      var active = 0;
+      targets.forEach(function (target, index) {
+        if (target && target.getBoundingClientRect().top + window.scrollY <= line) active = index;
+      });
+      links.forEach(function (link, index) {
+        if (index === active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    window.addEventListener("scroll", mark, { passive: true });
+    window.addEventListener("resize", mark);
+    mark();
+  }
+
   function fill(key, value) {
     var nodes = document.querySelectorAll('[data-fill="' + key + '"]');
     for (var i = 0; i < nodes.length; i++) nodes[i].textContent = value;
@@ -296,6 +319,7 @@
     renderFailures(byKey, document.getElementById("fails"));
     renderScores(rows, document.getElementById("scoreRows"));
     renderTags(tags, acoustics, document.getElementById("tagRows"));
+    followScroll();
   }).catch(function (error) {
     var host = document.getElementById("fails");
     if (!host) return;
