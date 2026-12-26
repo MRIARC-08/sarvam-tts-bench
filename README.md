@@ -31,13 +31,15 @@ Scored literally, the same clips come out at about 12%. Scored so that a word al
 
 The floor of this measurement is 3.86% (3.20–4.57). It is measured, not assumed: the same recogniser and the same scorer over 280 FLEURS Hindi recordings of real people reading aloud, with no text-to-speech anywhere in the loop (`results/fleurs/`). The three models land at 3.76–4.28%, on top of it. A leaderboard built on plain word error is measuring the transcriber.
 
-### 2. Tags are not spoken. They cost no word accuracy, and they do change the delivery
+### 2. The twelve documented tags are not spoken. They cost no word accuracy, and they do change the delivery
 
-32 tagged renders covering all twelve tags, each compared with the same line rendered untagged on the same voice:
+32 tagged renders covering all twelve documented tags, each compared with the same line rendered untagged on the same voice:
 
 - Word error rate with a tag is **identical to the rate without it, line for line** (3.6% either way).
-- The API returned **zero warnings** across all 32.
-- The tags are not read aloud. A spoken tag would have appeared in the transcript and pushed the rate up.
+- The API returned **zero warnings** across all 32 renders of the twelve documented tags.
+- The twelve documented tags are not read aloud. A spoken tag would have appeared in the transcript and pushed the rate up.
+
+A wider test of 64 tag syntaxes lives in `results/tagsweep/`.
 
 The delivery does move, measured on the audio itself:
 
